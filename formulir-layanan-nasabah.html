@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Layanan Nasabah — Permohonan Perubahan Data (14OSG015) | BSI Saharjo Bidakara</title>
+  <link rel="icon" type="image/svg+xml" href="bsi-favicon.svg" />
+  <link rel="apple-touch-icon" href="bsi-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portal-theme.css" />
+  <style>
+    :root {
+      --bsi-green-dark: #0a634f;
+      --bsi-green: #14735d;
+      --bsi-green-header: #166f59;
+      --bsi-green-mid: #1f826a;
+      --bsi-green-light: #35947c;
+      --bsi-gold: #f5a623;
+      --bsi-gold-deep: #e28d10;
+      --paper-border: #4f5956;
+      --line-color: #6b7471;
+      --box-border: #5a6461;
+      --text-main: #1b2220;
+      --text-muted: #4b5552;
+      --ink-color: #0e2444;
+      --ui-bg: #e7eeeb;
+      --ui-surface: #ffffff;
+      --ui-border: #cfdad5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      background-color: var(--ui-bg);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= SCREEN TOOLBAR (NOT PRINTED) ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0c5847;
+      color: #ffffff;
+      border-bottom: 3px solid var(--bsi-gold);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+      padding: 8px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* 2-MENU FORM SWITCHER */
+    .menu-tabs {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .menu-tab {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 11.2px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .menu-tab:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .menu-tab.is-active {
+      background: #ffffff;
+      color: #0c5847;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      font-weight: 700;
+    }
+
+    .toolbar-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bsi-gold);
+      flex-shrink: 0;
+    }
+
+    .toolbar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.005em;
+      white-space: nowrap;
+    }
+
+    .toolbar-subtitle {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 400;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-status {
+      font-size: 10.5px;
+      color: #d6f5ec;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4.5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5.5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--bsi-gold);
+      border-color: var(--bsi-gold-deep);
+      color: #16241f;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: #ffb63b;
+    }
+
+    .btn-danger:hover {
+      background: rgba(220, 53, 69, 0.85);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .helper-strip {
+      max-width: 1120px;
+      margin: 10px auto 0;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      color: #2f423c;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .helper-tips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .helper-tips span strong {
+      color: #0d5c49;
+    }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid var(--ui-border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #243b34;
+    }
+
+    .zoom-controls button {
+      border: none;
+      background: transparent;
+      color: #0d5c49;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .zoom-controls button:hover {
+      background: #e6f2ee;
+    }
+
+    /* ================= WORKSPACE STAGE ================= */
+    .stage {
+      padding: 12px 16px 40px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .paper-scale-wrap {
+      transform-origin: top center;
+      transition: transform 0.12s ease;
+    }
+
+    /* ================= EXACT A4 PAPER FORM ================= */
+    .paper {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      box-shadow: 0 12px 38px rgba(13, 38, 32, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      color: var(--text-main);
+    }
+
+    /* HEADER BANNER */
+    .form-banner {
+      position: relative;
+      height: 25.5mm;
+      width: 100%;
+      flex-shrink: 0;
+      background: linear-gradient(125deg, #0b6b54 0%, #11755d 48%, #1d836b 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 10mm 4.2mm 10.5mm;
+      color: #ffffff;
+    }
+
+    .banner-wave {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .banner-left {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 0.2mm;
+    }
+
+    .banner-title {
+      font-size: 13.5pt;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .banner-subtitle {
+      font-size: 11pt;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 0.6mm;
+      letter-spacing: 0.005em;
+    }
+
+    .banner-logo {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      padding-bottom: 2.2mm;
+      padding-right: 1mm;
+    }
+
+    .bsi-wordmark {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-start;
+      font-size: 32pt;
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+    }
+
+    .bsi-star {
+      position: absolute;
+      top: -4.2mm;
+      right: -2.4mm;
+      width: 6.2mm;
+      height: 6.2mm;
+      display: block;
+    }
+
+    .bsi-name {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 11.4pt;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      margin-left: 1.2mm;
+      margin-top: 1.6mm;
+    }
+
+    /* MAIN CONTENT BODY */
+    .form-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 3.4mm 10mm 3mm 10mm;
+      font-size: 8.8pt;
+      line-height: 1.2;
+    }
+
+    /* INPUT BASE STYLES */
+    .line-input {
+      width: 100%;
+      border: none;
+      border-bottom: 0.85px solid var(--line-color);
+      background: transparent;
+      font-family: inherit;
+      font-size: 8.7pt;
+      font-weight: 500;
+      color: var(--ink-color);
+      padding: 0 2px 0.5px 2px;
+      height: 4.1mm;
+      line-height: 1.15;
+      outline: none;
+      border-radius: 0;
+    }
+
+    .line-input:focus {
+      background: rgba(20, 115, 93, 0.05);
+      border-bottom-color: var(--bsi-green-dark);
+    }
+
+    .line-input::placeholder {
+      color: transparent;
+    }
+
+    /* TOP APPLICANT SECTION */
+    .intro-line {
+      font-size: 8.9pt;
+      margin-bottom: 1.4mm;
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: 113mm 1fr;
+      column-gap: 5.5mm;
+      row-gap: 0.55mm;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: flex-end;
+      min-height: 4.35mm;
+    }
+
+    .field-row.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      flex-shrink: 0;
+      font-size: 9pt;
+      color: var(--text-main);
+      padding-bottom: 0.4mm;
+      white-space: nowrap;
+    }
+
+    .top-left-label {
+      width: 39.5mm;
+    }
+
+    .top-right-label {
+      width: 24.5mm;
+    }
+
+    .colon {
+      flex-shrink: 0;
+      width: 2.4mm;
+      text-align: left;
+      padding-bottom: 0.4mm;
+      font-size: 9pt;
+    }
+
+    .field-val {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      min-width: 0;
+    }
+
+    /* Coret yang tidak perlu (KTP/PASPOR) */
+    .choice-strike-wrap {
+      display: inline-flex;
+      align-items: center;
+      padding-bottom: 0.4mm;
+      font-size: 9pt;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .choice-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 8.9pt;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 0 0.5px;
+      border-radius: 2px;
+      position: relative;
+      transition: background 0.12s ease;
+    }
+
+    .choice-btn:hover {
+      background: rgba(20, 115, 93, 0.1);
+    }
+
+    .choice-btn.is-struck {
+      text-decoration: line-through;
+      text-decoration-thickness: 1.4px;
+      text-decoration-color: #1b2220;
+      color: #6b7270;
+    }
+
+    .phone-split {
+      display: flex;
+      align-items: flex-end;
+      width: 100%;
+      gap: 2mm;
+    }
+
+    .phone-split .slash {
+      font-size: 10pt;
+      padding-bottom: 0.2mm;
+      flex-shrink: 0;
+    }
+
+    .phone-split .part-a {
+      flex: 1.15;
+    }
+
+    .phone-split .part-b {
+      flex: 1;
+    }
+
+    /* STATEMENT + BANK BOX */
+    .statement-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6mm;
+      margin-top: 1.6mm;
+      margin-bottom: 1.8mm;
+    }
+
+    .statement-text {
+      flex: 1;
+      font-size: 8.75pt;
+      line-height: 1.32;
+      padding-top: 0.5mm;
+      color: var(--text-main);
+    }
+
+    .bank-box-wrap {
+      width: 72mm;
+      flex-shrink: 0;
+    }
+
+    .bank-box {
+      border: 1px solid var(--paper-border);
+      border-radius: 1.6mm;
+      padding: 1.4mm 3mm 1.7mm 2.8mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1mm;
+    }
+
+    .bank-box .field-row {
+      min-height: 4mm;
+    }
+
+    .bank-box-label {
+      width: 21mm;
+      font-size: 8.6pt;
+    }
+
+    .bank-box .line-input {
+      height: 3.9mm;
+      font-size: 8.6pt;
+    }
+
+    .bank-box-note {
+      font-size: 6.4pt;
+      font-style: italic;
+      color: #515b58;
+      margin-top: 0.5mm;
+      padding-left: 1.5mm;
+    }
+
+    /* TABLE INTRO */
+    .table-intro {
+      font-size: 8.9pt;
+      margin-bottom: 1.2mm;
+    }
+
+    /* MAIN SERVICES TABLE */
+    .service-table-wrap {
+      border: 1px solid var(--paper-border);
+      border-radius: 1.6mm;
+      overflow: hidden;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .service-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .service-table col.col-jenis {
+      width: 49mm;
+    }
+
+    .service-table col.col-ket {
+      width: auto;
+    }
+
+    .service-table thead th {
+      background: var(--bsi-green-header);
+      color: #ffffff;
+      font-size: 10.2pt;
+      font-weight: 600;
+      text-align: center;
+      height: 7.4mm;
+      padding: 0 2mm;
+      border-bottom: 1px solid var(--paper-border);
+      letter-spacing: 0.01em;
+    }
+
+    .service-table thead th:first-child {
+      border-right: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .service-table tbody td {
+      vertical-align: top;
+      border-top: 1px solid var(--paper-border);
+    }
+
+    .service-table tbody tr:first-child td {
+      border-top: none;
+    }
+
+    .service-table tbody td.cell-jenis {
+      border-right: 1px solid var(--paper-border);
+      padding: 2.5mm 2.5mm 2.2mm 2.5mm;
+    }
+
+    .service-table tbody td.cell-ket {
+      padding: 2.1mm 3.8mm 2.2mm 3.6mm;
+    }
+
+    .service-table .line-input {
+      height: 4mm;
+      font-size: 8.5pt;
+    }
+
+    /* CUSTOM ROUNDED CHECKBOX */
+    .cb-item {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 2.3mm;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.28;
+    }
+
+    .cb-item input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .cb-box {
+      width: 6.8mm;
+      height: 5.8mm;
+      border: 1px solid var(--box-border);
+      border-radius: 1.2mm;
+      background: #ffffff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -0.4mm;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .cb-item:hover .cb-box {
+      border-color: var(--bsi-green-dark);
+      background: rgba(20, 115, 93, 0.04);
+    }
+
+    .cb-box svg {
+      width: 4.5mm;
+      height: 4.5mm;
+      stroke: var(--ink-color);
+      stroke-width: 2.6;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.1s ease, transform 0.1s ease;
+    }
+
+    .cb-item input[type="checkbox"]:checked + .cb-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .cb-item input[type="checkbox"]:focus-visible + .cb-box {
+      outline: 2px solid var(--bsi-green);
+      outline-offset: 1px;
+    }
+
+    .cb-label {
+      font-size: 8.6pt;
+      color: var(--text-main);
+      padding-top: 0.7mm;
+    }
+
+    /* Small checkboxes for ATM Alasan */
+    .cb-small .cb-box {
+      width: 4.8mm;
+      height: 4.6mm;
+      border-radius: 0.5mm;
+      margin-top: 0;
+    }
+
+    .cb-small .cb-box svg {
+      width: 3.4mm;
+      height: 3.4mm;
+    }
+
+    .cb-small .cb-label {
+      font-size: 8.4pt;
+      padding-top: 0.35mm;
+    }
+
+    /* INSIDE ROW 1: PERUBAHAN DATA */
+    .ket-row {
+      display: flex;
+      align-items: flex-end;
+      min-height: 4.35mm;
+      margin-bottom: 0.75mm;
+    }
+
+    .ket-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .ket-label {
+      width: 19.5mm;
+      flex-shrink: 0;
+      font-size: 8.4pt;
+      padding-bottom: 0.35mm;
+    }
+
+    .ket-colon {
+      width: 2.2mm;
+      flex-shrink: 0;
+      font-size: 8.4pt;
+      padding-bottom: 0.35mm;
+    }
+
+    .ket-inline-label {
+      flex-shrink: 0;
+      font-size: 8.4pt;
+      padding-bottom: 0.35mm;
+      margin-left: 2.8mm;
+      margin-right: 1.4mm;
+      white-space: nowrap;
+    }
+
+    /* DIGIT BOXES */
+    .digit-group {
+      display: inline-flex;
+      border-top: 1px solid var(--box-border);
+      border-left: 1px solid var(--box-border);
+      border-bottom: 1px solid var(--box-border);
+      background: #ffffff;
+    }
+
+    .digit-box {
+      width: 5.3mm;
+      height: 4.8mm;
+      border: none;
+      border-right: 1px solid var(--box-border);
+      background: transparent;
+      text-align: center;
+      font-family: inherit;
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: var(--ink-color);
+      outline: none;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .digit-box:focus {
+      background: rgba(20, 115, 93, 0.09);
+    }
+
+    .phone-boxes-row {
+      display: flex;
+      align-items: center;
+      gap: 3.4mm;
+    }
+
+    .phone-grid-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 1mm;
+    }
+
+    .phone-grid-line {
+      display: flex;
+      align-items: center;
+    }
+
+    .phone-grid-line .ket-label {
+      width: 19.5mm;
+      padding-bottom: 0;
+    }
+
+    .phone-grid-line .ket-colon {
+      width: 2.2mm;
+      padding-bottom: 0;
+    }
+
+    .phone-grid-line .digit-box {
+      height: 4.6mm;
+      width: 5.15mm;
+    }
+
+    /* Join top/bottom borders tightly between Telp and HP */
+    .phone-grid-line.telp-line .digit-group {
+      border-bottom: none;
+    }
+
+    /* INSIDE ROW 2: MENCETAK ULANG KARTU ATM */
+    .atm-section {
+      padding: 2.5mm 3.8mm 2.6mm 3.6mm !important;
+    }
+
+    .atm-heading {
+      font-size: 8.5pt;
+      margin-bottom: 1.4mm;
+    }
+
+    .atm-boxes-row {
+      display: flex;
+      align-items: center;
+      gap: 3.8mm;
+      margin-bottom: 2.6mm;
+    }
+
+    .atm-boxes-row .digit-box {
+      width: 5.75mm;
+      height: 4.9mm;
+    }
+
+    .atm-reason-label {
+      font-size: 8.5pt;
+      margin-bottom: 1.5mm;
+    }
+
+    .atm-reasons-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3mm;
+      padding-right: 1mm;
+    }
+
+    /* INSIDE ROW 3: REFERENSI & BLOKIR */
+    .dual-service-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8mm;
+      padding-top: 2.8mm !important;
+    }
+
+    .ref-label-tujuan {
+      width: 17mm;
+      flex-shrink: 0;
+      font-size: 8.5pt;
+      padding-bottom: 0.35mm;
+    }
+
+    .ref-label-alamat {
+      width: 39.5mm;
+      flex-shrink: 0;
+      font-size: 8.5pt;
+      padding-bottom: 0.35mm;
+    }
+
+    .ref-line {
+      display: flex;
+      align-items: flex-end;
+      min-height: 4.3mm;
+      margin-bottom: 1.1mm;
+    }
+
+    .ref-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .ref-spacer-sm {
+      margin-top: 1.7mm;
+    }
+
+    /* INSIDE ROW 4: LAIN-LAIN */
+    .lain-right {
+      padding: 2.8mm 3.8mm 3mm 3.6mm !important;
+      display: flex;
+      flex-direction: column;
+      gap: 2.6mm;
+    }
+
+    .lain-right .line-input {
+      height: 4.1mm;
+    }
+
+    /* FOOTNOTE BELOW TABLE */
+    .table-footnote {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 2.8mm;
+      margin-bottom: 2.1mm;
+      gap: 4mm;
+      flex-shrink: 0;
+    }
+
+    .footnote-left {
+      font-size: 6.8pt;
+      font-style: italic;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .footnote-right {
+      font-size: 8.15pt;
+      color: var(--text-main);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* SIGNATURE TABLE */
+    .sig-table-wrap {
+      border: 1px solid var(--paper-border);
+      border-radius: 1.6mm;
+      overflow: hidden;
+      width: 100%;
+      margin-top: 0.4mm;
+      flex-shrink: 0;
+    }
+
+    .sig-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .sig-table col.sig-col-1 { width: 27.6%; }
+    .sig-table col.sig-col-2 { width: 17.6%; }
+    .sig-table col.sig-col-3 { width: 18.2%; }
+    .sig-table col.sig-col-4 { width: 18.3%; }
+    .sig-table col.sig-col-5 { width: 18.3%; }
+
+    .sig-table tr.sig-super th {
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 9.6pt;
+      font-weight: 600;
+      text-align: center;
+      height: 6.2mm;
+      border-bottom: 1px solid var(--paper-border);
+      border-right: 1px solid var(--paper-border);
+      letter-spacing: 0.02em;
+    }
+
+    .sig-table tr.sig-super th:last-child {
+      border-right: none;
+    }
+
+    .sig-table tr.sig-sub th {
+      background: var(--bsi-green-header);
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 500;
+      text-align: center;
+      height: 6.8mm;
+      border-bottom: 1px solid var(--paper-border);
+      border-right: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .sig-table tr.sig-sub th:last-child {
+      border-right: none;
+    }
+
+    .sig-table td.sig-box {
+      height: 28mm;
+      border-right: 1px solid var(--paper-border);
+      position: relative;
+      background: #ffffff;
+      cursor: crosshair;
+      padding: 0;
+      vertical-align: middle;
+    }
+
+    .sig-table td.sig-box:last-child {
+      border-right: none;
+    }
+
+    .sig-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .sig-controls {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      display: flex;
+      gap: 3px;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      pointer-events: none;
+    }
+
+    .sig-box:hover .sig-controls,
+    .sig-box:focus-within .sig-controls {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sig-mini-btn {
+      border: 1px solid rgba(12, 88, 71, 0.35);
+      background: rgba(255, 255, 255, 0.94);
+      color: #0c5847;
+      font-family: inherit;
+      font-size: 7.2pt;
+      font-weight: 600;
+      padding: 1.5px 5px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .sig-mini-btn:hover {
+      background: #e6f4f0;
+    }
+
+    .sig-mini-btn.del {
+      color: #b42318;
+      border-color: rgba(180, 35, 24, 0.35);
+    }
+
+    .sig-mini-btn.del:hover {
+      background: #fee4e2;
+    }
+
+    .sig-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7pt;
+      color: rgba(80, 95, 90, 0.38);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .sig-box.has-ink .sig-hint {
+      display: none;
+    }
+
+    /* FOOTER FORM CODE */
+    .form-code-row {
+      margin-top: auto;
+      padding-top: 1.4mm;
+      text-align: right;
+      font-size: 6.4pt;
+      font-weight: 600;
+      color: #2f3835;
+      letter-spacing: 0.02em;
+      padding-right: 0.6mm;
+      flex-shrink: 0;
+    }
+
+    /* ================= SIGNATURE MODAL (NOT PRINTED) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 28, 24, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 10px;
+      width: min(520px, 100%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: #0c5847;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .modal-body {
+      padding: 16px;
+    }
+
+    .modal-canvas-wrap {
+      border: 1.5px dashed #8fa39d;
+      border-radius: 8px;
+      background: #fbfcfc;
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #modal-sig-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid #e4ece9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #cbd7d3;
+      background: #ffffff;
+      color: #1f332d;
+      cursor: pointer;
+    }
+
+    .modal-btn:hover {
+      background: #f0f5f3;
+    }
+
+    .modal-btn.save {
+      background: #0c5847;
+      border-color: #0c5847;
+      color: #ffffff;
+    }
+
+    .modal-btn.save:hover {
+      background: #14735d;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #14362e;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 400;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= EXACT A4 PRINT STYLES ================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .stage {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+
+      .paper-scale-wrap {
+        transform: none !important;
+      }
+
+      .paper {
+        width: 210mm !important;
+        height: 297mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .line-input:focus,
+      .digit-box:focus {
+        background: transparent !important;
+      }
+
+      .choice-btn:hover,
+      .cb-item:hover .cb-box {
+        background: transparent !important;
+      }
+
+      .sig-hint,
+      .sig-controls {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= CONTROL TOOLBAR (SCREEN ONLY) ================= -->
+  <header class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+        <div class="toolbar-brand">
+          <img src="bsi-logo-white.svg" alt="BSI Bank Syariah Indonesia" class="brand-bsi-logo" />
+          <span class="brand-vsep" aria-hidden="true"></span>
+          <div>
+            <div class="toolbar-title">Saharjo Bidakara</div>
+            <div class="toolbar-subtitle">Portal Formulir Digital</div>
+          </div>
+        </div>
+        <nav class="menu-tabs" aria-label="Menu Formulir">
+          <a class="menu-tab is-active" href="formulir-layanan-nasabah.html" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Layanan Nasabah</span>
+            <span class="tab-code">14OSG015</span>
+          </a>
+          <a class="menu-tab" href="formulir-cicil-emas.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Cicil Emas</span>
+            <span class="tab-code">CTKBS1061</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="toolbar-actions">
+        <span class="save-status" id="save-status">Draft otomatis aktif</span>
+        <button type="button" class="btn" id="btn-fill-branch" title="Isi otomatis Cabang & Kantor Cabang BSI Saharjo Bidakara">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          Isi Cabang
+        </button>
+        <button type="button" class="btn" id="btn-fill-today" title="Isi tanggal hari ini">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Tanggal Hari Ini
+        </button>
+        <button type="button" class="btn btn-danger" id="btn-reset" title="Hapus seluruh isian formulir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Reset
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-print" title="Cetak langsung ke ukuran A4 atau simpan sebagai PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="helper-strip no-print">
+    <div class="helper-tips">
+      <span><strong>Tip:</strong> Klik <strong>KTP</strong>/<strong>PASPOR</strong> untuk mencoret.</span>
+      <span>Kotak angka <em>auto-next</em> &amp; paste.</span>
+      <span>TTD langsung atau klik <strong>Perbesar</strong>.</span>
+    </div>
+    <div class="helper-right">
+      <div class="live-datetime" id="live-datetime" aria-live="polite" title="Waktu saat ini">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="live-date-text">—</span>
+        <span class="dt-sep">•</span>
+        <span class="dt-clock" id="live-time-text">--:--:--</span>
+      </div>
+      <div class="zoom-controls" aria-label="Zoom tampilan kertas">
+        <button type="button" id="zoom-out" title="Perkecil">−</button>
+        <span id="zoom-label">100%</span>
+        <button type="button" id="zoom-in" title="Perbesar">+</button>
+        <button type="button" id="zoom-fit" title="Sesuaikan lebar layar">Fit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= A4 PRINTABLE SHEET ================= -->
+  <main class="stage">
+    <div class="paper-scale-wrap" id="paper-scale-wrap">
+      <form class="paper" id="bsi-form" autocomplete="off" novalidate>
+
+        <!-- TOP GREEN BANNER -->
+        <div class="form-banner">
+          <!-- Subtle diagonal curved wave matching the physical BSI form -->
+          <svg class="banner-wave" viewBox="0 0 210 29.5" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="bannerBase" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0b6752" />
+                <stop offset="52%" stop-color="#13765e" />
+                <stop offset="100%" stop-color="#1c866c" />
+              </linearGradient>
+              <linearGradient id="bannerSweep" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#0b5c49" stop-opacity="0.18" />
+              </linearGradient>
+            </defs>
+            <rect width="210" height="29.5" fill="url(#bannerBase)" />
+            <path d="M98,0 Q136,19 210,16 L210,29.5 L88,29.5 Q122,12 98,0 Z" fill="url(#bannerSweep)" />
+            <path d="M0,25.5 Q62,21 124,29.5 L0,29.5 Z" fill="#085341" fill-opacity="0.34" />
+            <path d="M115,0 Q158,8 210,4 L210,0 Z" fill="#3da489" fill-opacity="0.22" />
+          </svg>
+
+          <div class="banner-left">
+            <div class="banner-title">FORMULIR LAYANAN NASABAH</div>
+            <div class="banner-subtitle">Permohonan Perubahan Data</div>
+          </div>
+
+          <div class="banner-logo" aria-label="BSI Bank Syariah Indonesia">
+            <span class="bsi-wordmark">BSI
+              <!-- Authentic 5-point gold star spark above the I -->
+              <svg class="bsi-star" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bsiGold" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffd166" />
+                    <stop offset="55%" stop-color="#f5a623" />
+                    <stop offset="100%" stop-color="#e0860b" />
+                  </linearGradient>
+                </defs>
+                <path d="M18 1.5L22.3 12.1L33.8 11.4L25.2 19.3L28.6 30.8L18 24.4L7.4 30.8L10.8 19.3L2.2 11.4L13.7 12.1L18 1.5Z" fill="url(#bsiGold)" />
+              </svg>
+            </span>
+            <span class="bsi-name">
+              <span>BANK SYARIAH</span>
+              <span>INDONESIA</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- BODY CONTENT -->
+        <div class="form-body">
+          <div class="intro-line">Saya yang bertanda tangan dibawah ini :</div>
+
+          <!-- TOP APPLICANT GRID -->
+          <div class="top-grid">
+            <!-- Row 1 -->
+            <div class="field-row">
+              <label class="field-label top-left-label" for="nama_nasabah">Nama Nasabah</label>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <input class="line-input" type="text" id="nama_nasabah" name="nama_nasabah" />
+              </div>
+            </div>
+            <div class="field-row">
+              <label class="field-label top-right-label" for="cabang">Cabang</label>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <input class="line-input" type="text" id="cabang" name="cabang" />
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="field-row">
+              <span class="field-label top-left-label">Bukti identitas</span>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <span class="choice-strike-wrap" role="group" aria-label="Bukti identitas, coret yang tidak perlu">
+                  <button type="button" class="choice-btn" id="strike-ktp" data-strike="ktp" aria-pressed="false" title="Klik untuk mencoret KTP">KTP</button><span>/</span><button type="button" class="choice-btn" id="strike-paspor" data-strike="paspor" aria-pressed="false" title="Klik untuk mencoret PASPOR">PASPOR</button>
+                </span>
+              </div>
+            </div>
+            <div class="field-row">
+              <label class="field-label top-right-label" for="nomor_identitas">Nomor</label>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <input class="line-input" type="text" id="nomor_identitas" name="nomor_identitas" />
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="field-row">
+              <label class="field-label top-left-label" for="no_rekening">No Rekening</label>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <input class="line-input" type="text" id="no_rekening" name="no_rekening" />
+              </div>
+            </div>
+            <div class="field-row">
+              <label class="field-label top-right-label" for="kantor_cabang">Kantor Cabang</label>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <input class="line-input" type="text" id="kantor_cabang" name="kantor_cabang" />
+              </div>
+            </div>
+
+            <!-- Row 4: Alamat line 1 -->
+            <div class="field-row span-2">
+              <label class="field-label top-left-label" for="alamat_1">Alamat</label>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <input class="line-input" type="text" id="alamat_1" name="alamat_1" />
+              </div>
+            </div>
+
+            <!-- Row 5: Alamat line 2 -->
+            <div class="field-row span-2">
+              <span class="field-label top-left-label" aria-hidden="true"></span>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <input class="line-input" type="text" id="alamat_2" name="alamat_2" aria-label="Alamat baris 2" />
+              </div>
+            </div>
+
+            <!-- Row 6: Email -->
+            <div class="field-row span-2">
+              <label class="field-label top-left-label" for="email">Email</label>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <input class="line-input" type="email" id="email" name="email" />
+              </div>
+            </div>
+
+            <!-- Row 7: Telepon/Handphone -->
+            <div class="field-row span-2">
+              <label class="field-label top-left-label" for="telepon">Telepon/Handphone</label>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <div class="phone-split">
+                  <input class="line-input part-a" type="text" id="telepon" name="telepon" aria-label="Telepon" />
+                  <span class="slash">/</span>
+                  <input class="line-input part-b" type="text" id="handphone" name="handphone" aria-label="Handphone" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 8: Tanggal (extends roughly halfway as on original paper) -->
+            <div class="field-row">
+              <label class="field-label top-left-label" for="tanggal">Tanggal</label>
+              <span class="colon">:</span>
+              <div class="field-val">
+                <input class="line-input" type="text" id="tanggal" name="tanggal" />
+              </div>
+            </div>
+          </div>
+
+          <!-- STATEMENT & "diisi oleh Bank" BOX -->
+          <div class="statement-row">
+            <p class="statement-text">
+              Sehubungan dengan adanya perubahan data maka saya mintakan
+              agar dapat dilakukan perubahan/penyesuaian di dalam database
+              rekening saya yang terkait.
+            </p>
+            <div class="bank-box-wrap">
+              <div class="bank-box">
+                <div class="field-row">
+                  <label class="field-label bank-box-label" for="bank_no_rekening">No Rekening</label>
+                  <span class="colon">:</span>
+                  <div class="field-val">
+                    <input class="line-input" type="text" id="bank_no_rekening" name="bank_no_rekening" />
+                  </div>
+                </div>
+                <div class="field-row">
+                  <label class="field-label bank-box-label" for="bank_no_cif">No CIF</label>
+                  <span class="colon">:</span>
+                  <div class="field-val">
+                    <input class="line-input" type="text" id="bank_no_cif" name="bank_no_cif" />
+                  </div>
+                </div>
+              </div>
+              <div class="bank-box-note">diisi oleh Bank</div>
+            </div>
+          </div>
+
+          <!-- MAIN TABLE INTRO -->
+          <div class="table-intro">Adapun data yang diubah adalah :</div>
+
+          <!-- MAIN SERVICES TABLE -->
+          <div class="service-table-wrap">
+            <table class="service-table">
+              <colgroup>
+                <col class="col-jenis" />
+                <col class="col-ket" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>Jenis Layanan</th>
+                  <th>Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- ROW 1: PERUBAHAN DATA -->
+                <tr>
+                  <td class="cell-jenis">
+                    <label class="cb-item">
+                      <input type="checkbox" name="layanan_perubahan_data" id="layanan_perubahan_data" />
+                      <span class="cb-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+                      <span class="cb-label">Perubahan Data</span>
+                    </label>
+                  </td>
+                  <td class="cell-ket">
+                    <div class="ket-row">
+                      <label class="ket-label" for="pd_alamat">Alamat</label>
+                      <span class="ket-colon">:</span>
+                      <input class="line-input" type="text" id="pd_alamat" name="pd_alamat" />
+                    </div>
+                    <div class="ket-row">
+                      <label class="ket-label" for="pd_rtrw">RT/RW</label>
+                      <span class="ket-colon">:</span>
+                      <input class="line-input" type="text" id="pd_rtrw" name="pd_rtrw" style="width: 24mm; flex: none;" />
+                      <label class="ket-inline-label" for="pd_kelurahan">Kelurahan :</label>
+                      <input class="line-input" type="text" id="pd_kelurahan" name="pd_kelurahan" />
+                    </div>
+                    <div class="ket-row">
+                      <label class="ket-label" for="pd_kecamatan">Kecamatan</label>
+                      <span class="ket-colon">:</span>
+                      <input class="line-input" type="text" id="pd_kecamatan" name="pd_kecamatan" />
+                    </div>
+                    <div class="ket-row" style="align-items: flex-end; margin-bottom: 1.3mm;">
+                      <label class="ket-label" for="pd_kota">Kota</label>
+                      <span class="ket-colon">:</span>
+                      <input class="line-input" type="text" id="pd_kota" name="pd_kota" />
+                      <span class="ket-inline-label" style="margin-left: 3.5mm; margin-right: 1.8mm;">Kode Pos</span>
+                      <div class="digit-group" data-digit-group="kode_pos" aria-label="Kode Pos">
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="kode_pos_0" aria-label="Kode Pos digit 1" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="kode_pos_1" aria-label="Kode Pos digit 2" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="kode_pos_2" aria-label="Kode Pos digit 3" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="kode_pos_3" aria-label="Kode Pos digit 4" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="kode_pos_4" aria-label="Kode Pos digit 5" />
+                      </div>
+                    </div>
+                    <div class="ket-row">
+                      <label class="ket-label" for="pd_email">Email</label>
+                      <span class="ket-colon">:</span>
+                      <input class="line-input" type="email" id="pd_email" name="pd_email" />
+                    </div>
+
+                    <!-- TELP & HP DIGIT GRIDS (4 boxes + 8 boxes, 2 rows stacked tightly as on form) -->
+                    <div class="phone-grid-wrap">
+                      <div class="phone-grid-line telp-line">
+                        <span class="ket-label">Telp</span>
+                        <span class="ket-colon">:</span>
+                        <div class="phone-boxes-row" data-digit-group="telp" aria-label="Nomor Telepon">
+                          <div class="digit-group">
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_0" aria-label="Telp 1" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_1" aria-label="Telp 2" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_2" aria-label="Telp 3" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_3" aria-label="Telp 4" />
+                          </div>
+                          <div class="digit-group">
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_4" aria-label="Telp 5" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_5" aria-label="Telp 6" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_6" aria-label="Telp 7" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_7" aria-label="Telp 8" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_8" aria-label="Telp 9" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_9" aria-label="Telp 10" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_10" aria-label="Telp 11" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="telp_11" aria-label="Telp 12" />
+                          </div>
+                        </div>
+                      </div>
+                      <div class="phone-grid-line">
+                        <span class="ket-label">HP</span>
+                        <span class="ket-colon">:</span>
+                        <div class="phone-boxes-row" data-digit-group="hp" aria-label="Nomor HP">
+                          <div class="digit-group">
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_0" aria-label="HP 1" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_1" aria-label="HP 2" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_2" aria-label="HP 3" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_3" aria-label="HP 4" />
+                          </div>
+                          <div class="digit-group">
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_4" aria-label="HP 5" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_5" aria-label="HP 6" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_6" aria-label="HP 7" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_7" aria-label="HP 8" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_8" aria-label="HP 9" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_9" aria-label="HP 10" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_10" aria-label="HP 11" />
+                            <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="hp_11" aria-label="HP 12" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 2: MENCETAK ULANG KARTU ATM -->
+                <tr>
+                  <td class="cell-jenis">
+                    <label class="cb-item">
+                      <input type="checkbox" name="layanan_cetak_atm" id="layanan_cetak_atm" />
+                      <span class="cb-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+                      <span class="cb-label">Mencetak Ulang<br />Kartu ATM</span>
+                    </label>
+                  </td>
+                  <td class="cell-ket atm-section">
+                    <div class="atm-heading">Nomor Kartu ATM Lama</div>
+                    <div class="atm-boxes-row" data-digit-group="atm" aria-label="Nomor Kartu ATM Lama">
+                      <div class="digit-group">
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_0" aria-label="ATM 1" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_1" aria-label="ATM 2" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_2" aria-label="ATM 3" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_3" aria-label="ATM 4" />
+                      </div>
+                      <div class="digit-group">
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_4" aria-label="ATM 5" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_5" aria-label="ATM 6" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_6" aria-label="ATM 7" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_7" aria-label="ATM 8" />
+                      </div>
+                      <div class="digit-group">
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_8" aria-label="ATM 9" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_9" aria-label="ATM 10" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_10" aria-label="ATM 11" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_11" aria-label="ATM 12" />
+                      </div>
+                      <div class="digit-group">
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_12" aria-label="ATM 13" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_13" aria-label="ATM 14" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_14" aria-label="ATM 15" />
+                        <input class="digit-box" type="text" inputmode="numeric" maxlength="1" name="atm_15" aria-label="ATM 16" />
+                      </div>
+                    </div>
+
+                    <div class="atm-reason-label">Alasan &nbsp;&nbsp;&nbsp;&nbsp;:</div>
+                    <div class="atm-reasons-row">
+                      <label class="cb-item cb-small">
+                        <input type="checkbox" name="atm_alasan_rusak" id="atm_alasan_rusak" />
+                        <span class="cb-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+                        <span class="cb-label">Rusak</span>
+                      </label>
+                      <label class="cb-item cb-small">
+                        <input type="checkbox" name="atm_alasan_hilang" id="atm_alasan_hilang" />
+                        <span class="cb-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+                        <span class="cb-label">Hilang (sesuai surat keterangan yang berwajib)</span>
+                      </label>
+                      <label class="cb-item cb-small">
+                        <input type="checkbox" name="atm_alasan_lupa_pin" id="atm_alasan_lupa_pin" />
+                        <span class="cb-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+                        <span class="cb-label">Lupa PIN</span>
+                      </label>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 3: PERMOHONAN SURAT REFERENSI & BLOKIR / LEPAS BLOKIR REKENING -->
+                <tr>
+                  <td class="cell-jenis dual-service-left">
+                    <label class="cb-item">
+                      <input type="checkbox" name="layanan_referensi" id="layanan_referensi" />
+                      <span class="cb-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+                      <span class="cb-label">Permohonan Surat<br />Referensi</span>
+                    </label>
+                    <label class="cb-item">
+                      <input type="checkbox" name="layanan_blokir" id="layanan_blokir" />
+                      <span class="cb-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+                      <span class="cb-label">Blokir / Lepas Blokir<br />Rekening</span>
+                    </label>
+                  </td>
+                  <td class="cell-ket" style="padding-top: 3.8mm; padding-bottom: 3.6mm;">
+                    <div class="ref-line">
+                      <label class="ref-label-tujuan" for="ref_tujuan">Tujuan</label>
+                      <span class="ket-colon">:</span>
+                      <input class="line-input" type="text" id="ref_tujuan" name="ref_tujuan" />
+                    </div>
+                    <div class="ref-line">
+                      <label class="ref-label-alamat" for="ref_alamat_1">Alamat Penerima Referensi</label>
+                      <span class="ket-colon">:</span>
+                      <input class="line-input" type="text" id="ref_alamat_1" name="ref_alamat_1" />
+                    </div>
+                    <div class="ref-line">
+                      <input class="line-input" type="text" id="ref_alamat_2" name="ref_alamat_2" aria-label="Alamat Penerima Referensi baris 2" />
+                    </div>
+
+                    <div class="ref-line ref-spacer-sm">
+                      <label class="ref-label-tujuan" for="blokir_alasan_1">Alasan</label>
+                      <span class="ket-colon">:</span>
+                      <input class="line-input" type="text" id="blokir_alasan_1" name="blokir_alasan_1" />
+                    </div>
+                    <div class="ref-line">
+                      <input class="line-input" type="text" id="blokir_alasan_2" name="blokir_alasan_2" aria-label="Alasan baris 2" />
+                    </div>
+
+                    <div class="ref-line ref-spacer-sm">
+                      <label class="ref-label-tujuan" for="blokir_tanggal">Tanggal</label>
+                      <span class="ket-colon">:</span>
+                      <input class="line-input" type="text" id="blokir_tanggal" name="blokir_tanggal" />
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ROW 4: LAIN-LAIN -->
+                <tr>
+                  <td class="cell-jenis">
+                    <label class="cb-item">
+                      <input type="checkbox" name="layanan_lain" id="layanan_lain" />
+                      <span class="cb-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg></span>
+                      <span class="cb-label">Lain-lain</span>
+                    </label>
+                  </td>
+                  <td class="cell-ket lain-right">
+                    <input class="line-input" type="text" id="lain_1" name="lain_1" aria-label="Lain-lain baris 1" />
+                    <input class="line-input" type="text" id="lain_2" name="lain_2" aria-label="Lain-lain baris 2" />
+                    <input class="line-input" type="text" id="lain_3" name="lain_3" aria-label="Lain-lain baris 3" />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- FOOTNOTE & STATEMENT -->
+          <div class="table-footnote">
+            <span class="footnote-left">*)Coret yang tidak perlu</span>
+            <span class="footnote-right">Pernyataan perubahan data nasabah adalah benar dan sesuai dengan data/dokumen pendukung</span>
+          </div>
+
+          <!-- SIGNATURE TABLE -->
+          <div class="sig-table-wrap">
+            <table class="sig-table">
+              <colgroup>
+                <col class="sig-col-1" />
+                <col class="sig-col-2" />
+                <col class="sig-col-3" />
+                <col class="sig-col-4" />
+                <col class="sig-col-5" />
+              </colgroup>
+              <thead>
+                <tr class="sig-super">
+                  <th>NASABAH</th>
+                  <th></th>
+                  <th colspan="3">BANK</th>
+                </tr>
+                <tr class="sig-sub">
+                  <th>Tanda Tangan</th>
+                  <th>Diterima</th>
+                  <th>Diproses</th>
+                  <th>Diperiksa</th>
+                  <th>Disetujui</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="sig-box" data-sig-id="sig_nasabah" data-sig-title="Tanda Tangan Nasabah">
+                    <canvas class="sig-canvas" aria-label="Tanda Tangan Nasabah"></canvas>
+                    <span class="sig-hint no-print">Tanda tangan di sini</span>
+                    <div class="sig-controls no-print">
+                      <button type="button" class="sig-mini-btn" data-action="expand">Perbesar</button>
+                      <button type="button" class="sig-mini-btn del" data-action="clear">Hapus</button>
+                    </div>
+                  </td>
+                  <td class="sig-box" data-sig-id="sig_diterima" data-sig-title="Paraf / Tanda Tangan — Diterima">
+                    <canvas class="sig-canvas" aria-label="Tanda Tangan Diterima"></canvas>
+                    <span class="sig-hint no-print">Paraf / TTD</span>
+                    <div class="sig-controls no-print">
+                      <button type="button" class="sig-mini-btn" data-action="expand">Perbesar</button>
+                      <button type="button" class="sig-mini-btn del" data-action="clear">Hapus</button>
+                    </div>
+                  </td>
+                  <td class="sig-box" data-sig-id="sig_diproses" data-sig-title="Paraf / Tanda Tangan — Diproses">
+                    <canvas class="sig-canvas" aria-label="Tanda Tangan Diproses"></canvas>
+                    <span class="sig-hint no-print">Paraf / TTD</span>
+                    <div class="sig-controls no-print">
+                      <button type="button" class="sig-mini-btn" data-action="expand">Perbesar</button>
+                      <button type="button" class="sig-mini-btn del" data-action="clear">Hapus</button>
+                    </div>
+                  </td>
+                  <td class="sig-box" data-sig-id="sig_diperiksa" data-sig-title="Paraf / Tanda Tangan — Diperiksa">
+                    <canvas class="sig-canvas" aria-label="Tanda Tangan Diperiksa"></canvas>
+                    <span class="sig-hint no-print">Paraf / TTD</span>
+                    <div class="sig-controls no-print">
+                      <button type="button" class="sig-mini-btn" data-action="expand">Perbesar</button>
+                      <button type="button" class="sig-mini-btn del" data-action="clear">Hapus</button>
+                    </div>
+                  </td>
+                  <td class="sig-box" data-sig-id="sig_disetujui" data-sig-title="Paraf / Tanda Tangan — Disetujui">
+                    <canvas class="sig-canvas" aria-label="Tanda Tangan Disetujui"></canvas>
+                    <span class="sig-hint no-print">Paraf / TTD</span>
+                    <div class="sig-controls no-print">
+                      <button type="button" class="sig-mini-btn" data-action="expand">Perbesar</button>
+                      <button type="button" class="sig-mini-btn del" data-action="clear">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- FORM CODE -->
+          <div class="form-code-row">14OSG015</div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="portal-footer no-print">
+    <span><strong>PT Bank Syariah Indonesia Tbk</strong> — Kantor Cabang Saharjo Bidakara</span>
+    <span>Formulir Layanan Nasabah • Kode Dokumen <strong>14OSG015</strong></span>
+  </footer>
+
+  <!-- ================= SIGNATURE ENLARGE MODAL (SCREEN ONLY) ================= -->
+  <div class="modal-backdrop no-print" id="sig-modal" role="dialog" aria-modal="true" aria-labelledby="sig-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="sig-modal-title">Tanda Tangan</h3>
+        <button type="button" class="modal-close" id="sig-modal-close" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-canvas-wrap">
+          <canvas id="modal-sig-canvas"></canvas>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn" id="sig-modal-clear">Ulangi</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="modal-btn" id="sig-modal-cancel">Batal</button>
+          <button type="button" class="modal-btn save" id="sig-modal-save">Simpan Tanda Tangan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'bsi_saharjo_bidakara_14osg015_draft_v1';
+      const form = document.getElementById('bsi-form');
+      const saveStatus = document.getElementById('save-status');
+      const toastEl = document.getElementById('toast');
+      const scaleWrap = document.getElementById('paper-scale-wrap');
+      const zoomLabel = document.getElementById('zoom-label');
+
+      let currentZoom = 1;
+      let saveTimer = null;
+      const strikeState = { ktp: false, paspor: false };
+      const sigData = {};
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      /* ============ ZOOM CONTROLS ============ */
+      function applyZoom(z) {
+        currentZoom = Math.min(1.4, Math.max(0.45, Math.round(z * 100) / 100));
+        scaleWrap.style.transform = `scale(${currentZoom})`;
+        const baseHeight = 1123; // ~297mm at 96dpi
+        scaleWrap.style.marginBottom = `${Math.max(0, (currentZoom - 1) * baseHeight)}px`;
+        zoomLabel.textContent = `${Math.round(currentZoom * 100)}%`;
+      }
+
+      document.getElementById('zoom-in').addEventListener('click', () => applyZoom(currentZoom + 0.1));
+      document.getElementById('zoom-out').addEventListener('click', () => applyZoom(currentZoom - 0.1));
+      document.getElementById('zoom-fit').addEventListener('click', () => {
+        const available = window.innerWidth - 40;
+        const paperPx = 794; // 210mm at 96dpi
+        applyZoom(Math.min(1, available / paperPx));
+      });
+
+      /* Auto fit slightly on small screens on initial load */
+      if (window.innerWidth < 860) {
+        const available = window.innerWidth - 32;
+        applyZoom(Math.min(1, available / 794));
+      }
+
+      /* ============ KTP / PASPOR STRIKETHROUGH ============ */
+      document.querySelectorAll('.choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.strike;
+          strikeState[key] = !strikeState[key];
+          btn.classList.toggle('is-struck', strikeState[key]);
+          btn.setAttribute('aria-pressed', String(strikeState[key]));
+          scheduleSave();
+        });
+      });
+
+      function syncStrikeUI() {
+        Object.keys(strikeState).forEach((key) => {
+          const btn = document.querySelector(`.choice-btn[data-strike="${key}"]`);
+          if (btn) {
+            btn.classList.toggle('is-struck', !!strikeState[key]);
+            btn.setAttribute('aria-pressed', String(!!strikeState[key]));
+          }
+        });
+      }
+
+      /* ============ DIGIT BOXES (AUTO-ADVANCE, BACKSPACE, ARROWS, PASTE) ============ */
+      document.querySelectorAll('[data-digit-group]').forEach((group) => {
+        const inputs = Array.from(group.querySelectorAll('.digit-box'));
+        inputs.forEach((inp, idx) => {
+          inp.addEventListener('input', () => {
+            const clean = inp.value.replace(/\D/g, '');
+            inp.value = clean.slice(0, 1);
+            if (inp.value && idx < inputs.length - 1) {
+              inputs[idx + 1].focus();
+            }
+            scheduleSave();
+          });
+
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !inp.value && idx > 0) {
+              inputs[idx - 1].focus();
+              inputs[idx - 1].value = '';
+              e.preventDefault();
+              scheduleSave();
+            } else if (e.key === 'ArrowLeft' && idx > 0) {
+              inputs[idx - 1].focus();
+              e.preventDefault();
+            } else if (e.key === 'ArrowRight' && idx < inputs.length - 1) {
+              inputs[idx + 1].focus();
+              e.preventDefault();
+            }
+          });
+
+          inp.addEventListener('paste', (e) => {
+            const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+            if (!pasted) return;
+            e.preventDefault();
+            for (let i = 0; i < pasted.length && idx + i < inputs.length; i++) {
+              inputs[idx + i].value = pasted[i];
+            }
+            const nextIdx = Math.min(idx + pasted.length, inputs.length - 1);
+            inputs[nextIdx].focus();
+            scheduleSave();
+          });
+        });
+      });
+
+      /* ============ ENTER NAVIGATION FOR MULTI-LINE INPUTS ============ */
+      const enterFlow = [
+        ['alamat_1', 'alamat_2'],
+        ['ref_alamat_1', 'ref_alamat_2'],
+        ['blokir_alasan_1', 'blokir_alasan_2'],
+        ['lain_1', 'lain_2'],
+        ['lain_2', 'lain_3']
+      ];
+      enterFlow.forEach(([fromId, toId]) => {
+        const fromEl = document.getElementById(fromId);
+        const toEl = document.getElementById(toId);
+        if (fromEl && toEl) {
+          fromEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              toEl.focus();
+            }
+          });
+        }
+      });
+
+      /* ============ SIGNATURE PADS ============ */
+      function setupCanvasResolution(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.max(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.round(rect.width * dpr));
+        const h = Math.max(1, Math.round(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          const prev = canvas.toDataURL();
+          const hasPixels = canvas.dataset.hasInk === '1';
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.scale(dpr, dpr);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#0e2444';
+          ctx.lineWidth = 1.65;
+          if (hasPixels && prev) {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+            img.src = prev;
+          }
+        }
+      }
+
+      function attachPad(canvas, onChange, strokeWidth = 1.65) {
+        let drawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        function getPos(e) {
+          const rect = canvas.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return {
+            x: clientX - rect.left,
+            y: clientY - rect.top
+          };
+        }
+
+        function start(e) {
+          if (e.button && e.button !== 0) return;
+          drawing = true;
+          setupCanvasResolution(canvas);
+          const ctx = canvas.getContext('2d');
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#0e2444';
+          ctx.lineWidth = strokeWidth;
+          const p = getPos(e);
+          lastX = p.x;
+          lastY = p.y;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, strokeWidth / 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#0e2444';
+          ctx.fill();
+          canvas.dataset.hasInk = '1';
+          e.preventDefault();
+        }
+
+        function move(e) {
+          if (!drawing) return;
+          const ctx = canvas.getContext('2d');
+          const p = getPos(e);
+          ctx.beginPath();
+          ctx.moveTo(lastX, lastY);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          lastX = p.x;
+          lastY = p.y;
+          e.preventDefault();
+        }
+
+        function end() {
+          if (!drawing) return;
+          drawing = false;
+          if (onChange) onChange();
+        }
+
+        canvas.addEventListener('pointerdown', start);
+        canvas.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', end);
+        canvas.addEventListener('pointercancel', end);
+      }
+
+      function clearCanvas(canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+        canvas.dataset.hasInk = '0';
+      }
+
+      function drawDataUrlToCanvas(canvas, dataUrl) {
+        setupCanvasResolution(canvas);
+        clearCanvas(canvas);
+        if (!dataUrl) return;
+        const rect = canvas.getBoundingClientRect();
+        const img = new Image();
+        img.onload = () => {
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          canvas.dataset.hasInk = '1';
+        };
+        img.src = dataUrl;
+      }
+
+      const sigBoxes = Array.from(document.querySelectorAll('.sig-box'));
+      sigBoxes.forEach((box) => {
+        const id = box.dataset.sigId;
+        const canvas = box.querySelector('.sig-canvas');
+        setupCanvasResolution(canvas);
+
+        attachPad(canvas, () => {
+          box.classList.add('has-ink');
+          sigData[id] = canvas.toDataURL('image/png');
+          scheduleSave();
+        }, 1.65);
+
+        box.querySelector('[data-action="clear"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearCanvas(canvas);
+          box.classList.remove('has-ink');
+          delete sigData[id];
+          scheduleSave();
+        });
+
+        box.querySelector('[data-action="expand"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openSigModal(box);
+        });
+      });
+
+      /* SIGNATURE MODAL */
+      const modal = document.getElementById('sig-modal');
+      const modalTitle = document.getElementById('sig-modal-title');
+      const modalCanvas = document.getElementById('modal-sig-canvas');
+      let activeSigBox = null;
+
+      attachPad(modalCanvas, () => {}, 2.6);
+
+      function openSigModal(box) {
+        activeSigBox = box;
+        modalTitle.textContent = box.dataset.sigTitle || 'Tanda Tangan';
+        modal.classList.add('is-open');
+        requestAnimationFrame(() => {
+          setupCanvasResolution(modalCanvas);
+          clearCanvas(modalCanvas);
+          const id = box.dataset.sigId;
+          if (sigData[id]) {
+            drawDataUrlToCanvas(modalCanvas, sigData[id]);
+          }
+        });
+      }
+
+      function closeSigModal() {
+        modal.classList.remove('is-open');
+        activeSigBox = null;
+      }
+
+      document.getElementById('sig-modal-close').addEventListener('click', closeSigModal);
+      document.getElementById('sig-modal-cancel').addEventListener('click', closeSigModal);
+      document.getElementById('sig-modal-clear').addEventListener('click', () => clearCanvas(modalCanvas));
+      document.getElementById('sig-modal-save').addEventListener('click', () => {
+        if (!activeSigBox) return;
+        const id = activeSigBox.dataset.sigId;
+        const targetCanvas = activeSigBox.querySelector('.sig-canvas');
+        if (modalCanvas.dataset.hasInk === '1') {
+          const url = modalCanvas.toDataURL('image/png');
+          sigData[id] = url;
+          drawDataUrlToCanvas(targetCanvas, url);
+          activeSigBox.classList.add('has-ink');
+        } else {
+          delete sigData[id];
+          clearCanvas(targetCanvas);
+          activeSigBox.classList.remove('has-ink');
+        }
+        scheduleSave();
+        closeSigModal();
+      });
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeSigModal();
+      });
+
+      /* ============ QUICK TOOLBAR ACTIONS ============ */
+      document.getElementById('btn-fill-branch').addEventListener('click', () => {
+        document.getElementById('cabang').value = 'Saharjo';
+        document.getElementById('kantor_cabang').value = 'BSI Saharjo Bidakara';
+        scheduleSave();
+        showToast('Cabang BSI Saharjo Bidakara diisi.');
+      });
+
+      document.getElementById('btn-fill-today').addEventListener('click', () => {
+        const months = [
+          'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+          'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+        const now = new Date();
+        const formatted = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+        document.getElementById('tanggal').value = formatted;
+        scheduleSave();
+        showToast(`Tanggal diisi: ${formatted}`);
+      });
+
+      document.getElementById('btn-print').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        if (!confirm('Hapus seluruh isian, centang, coretan, dan tanda tangan pada formulir ini?')) return;
+        form.reset();
+        strikeState.ktp = false;
+        strikeState.paspor = false;
+        syncStrikeUI();
+        sigBoxes.forEach((box) => {
+          const c = box.querySelector('.sig-canvas');
+          clearCanvas(c);
+          box.classList.remove('has-ink');
+          delete sigData[box.dataset.sigId];
+        });
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+        saveStatus.textContent = 'Formulir dikosongkan';
+        showToast('Seluruh isian berhasil direset.');
+      });
+
+      /* ============ AUTO-SAVE & RESTORE (localStorage) ============ */
+      function collectData() {
+        const fields = {};
+        const checks = {};
+        form.querySelectorAll('input').forEach((el) => {
+          if (!el.name) return;
+          if (el.type === 'checkbox') {
+            checks[el.name] = el.checked;
+          } else {
+            fields[el.name] = el.value;
+          }
+        });
+        return { fields, checks, strikeState, sigData };
+      }
+
+      function saveDraft() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+          const t = new Date();
+          const hh = String(t.getHours()).padStart(2, '0');
+          const mm = String(t.getMinutes()).padStart(2, '0');
+          saveStatus.textContent = `Tersimpan ${hh}:${mm}`;
+        } catch (_) {
+          saveStatus.textContent = 'Mode tanpa simpan';
+        }
+      }
+
+      function scheduleSave() {
+        clearTimeout(saveTimer);
+        saveStatus.textContent = 'Menyimpan...';
+        saveTimer = setTimeout(saveDraft, 320);
+      }
+
+      function restoreDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data.fields) {
+            Object.entries(data.fields).forEach(([k, v]) => {
+              const el = form.elements[k];
+              if (el && el.type !== 'checkbox') el.value = v;
+            });
+          }
+          if (data.checks) {
+            Object.entries(data.checks).forEach(([k, v]) => {
+              const el = form.elements[k];
+              if (el && el.type === 'checkbox') el.checked = !!v;
+            });
+          }
+          if (data.strikeState) {
+            strikeState.ktp = !!data.strikeState.ktp;
+            strikeState.paspor = !!data.strikeState.paspor;
+            syncStrikeUI();
+          }
+          if (data.sigData) {
+            Object.entries(data.sigData).forEach(([id, url]) => {
+              if (!url) return;
+              sigData[id] = url;
+              const box = document.querySelector(`.sig-box[data-sig-id="${id}"]`);
+              if (box) {
+                drawDataUrlToCanvas(box.querySelector('.sig-canvas'), url);
+                box.classList.add('has-ink');
+              }
+            });
+          }
+          saveStatus.textContent = 'Draft dipulihkan';
+        } catch (_) {}
+      }
+
+      form.addEventListener('input', scheduleSave);
+      form.addEventListener('change', scheduleSave);
+
+      window.addEventListener('resize', () => {
+        sigBoxes.forEach((box) => {
+          const id = box.dataset.sigId;
+          if (sigData[id]) {
+            drawDataUrlToCanvas(box.querySelector('.sig-canvas'), sigData[id]);
+          } else {
+            setupCanvasResolution(box.querySelector('.sig-canvas'));
+          }
+        });
+      });
+
+      /* Prevent accidental form submit */
+      form.addEventListener('submit', (e) => e.preventDefault());
+
+      restoreDraft();
+
+      /* ============ LIVE DAY, DATE & CLOCK (WIB) ============ */
+      const liveDateEl = document.getElementById('live-date-text');
+      const liveTimeEl = document.getElementById('live-time-text');
+      const hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      function updateLiveClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        if (liveDateEl) {
+          liveDateEl.textContent = `${hariList[now.getDay()]}, ${now.getDate()} ${bulanList[now.getMonth()]} ${now.getFullYear()}`;
+        }
+        if (liveTimeEl) {
+          liveTimeEl.textContent = `${hh}:${mm}:${ss} WIB`;
+        }
+      }
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jadwal Doa Pagi & Briefing — BSI Saharjo Bidakara</title>
+  <link rel="icon" type="image/svg+xml" href="bsi-favicon.svg" />
+  <link rel="apple-touch-icon" href="bsi-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background decorative subtle Islamic pattern -->
+  <div class="bg-pattern" aria-hidden="true"></div>
+
+  <!-- Top Header -->
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img src="bsi-logo-color.svg" alt="BSI Bank Syariah Indonesia" class="brand-bsi-img" />
+        </div>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <div class="brand-text">
+          <span class="brand-eyebrow">Kantor Cabang</span>
+          <h1 class="brand-title">Saharjo Bidakara</h1>
+        </div>
+      </div>
+
+      <div class="header-clock-group">
+        <div class="live-clock" aria-live="polite">
+          <span id="live-time" class="clock-time">07:30:00</span>
+          <span id="live-date" class="clock-date">Memuat tanggal...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary Navigation & View Tabs -->
+  <nav class="main-nav no-print" aria-label="Menu Utama Jadwal">
+    <div class="container nav-inner">
+      <div class="nav-tabs" role="tablist">
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-view="today" id="tab-today">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <span>Jadwal Pagi Ini</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="weekly" id="tab-weekly">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg>
+          <span>Jadwal Mingguan</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="calendar" id="tab-calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M7 14h3"/><path d="M14 14h3"/><path d="M7 18h3"/><path d="M14 18h3"/></svg>
+          <span>Kalender</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="staff" id="tab-staff">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Daftar Petugas</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-view="guide" id="tab-guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>Panduan &amp; Teks</span>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" id="btn-presentation" title="Mode Layar TV / Presentasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          <span>Mode Layar</span>
+        </button>
+        <button class="btn btn-primary btn-sm" id="btn-copy-wa" title="Salin format jadwal untuk grup WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>Salin WA</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Print-only Header -->
+    <div class="print-header print-only">
+      <div class="print-brand">
+        <strong>PT Bank Syariah Indonesia Tbk — Saharjo Bidakara</strong>
+        <h2>Jadwal Doa Pagi &amp; Morning Briefing</h2>
+        <p id="print-subtitle">Susunan Petugas: MC • Pembaca Doa • Baca Quran • Tausiah • Yel-yel</p>
+      </div>
+      <div class="print-meta" id="print-week-label"></div>
+    </div>
+
+    <!-- ================= VIEW 1: JADWAL PAGI INI ================= -->
+    <section id="view-today" class="view-section is-active" role="tabpanel" aria-labelledby="tab-today">
+      <!-- Hero Banner -->
+      <div class="hero-card no-print">
+        <div class="hero-pattern" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-left">
+            <div class="hero-badges">
+              <span class="badge badge-gold" id="hero-day-badge">Hari Ini</span>
+              <span class="badge badge-teal-light" id="hero-time-badge">07.30 – 08.00 WIB</span>
+              <button type="button" class="badge badge-link" id="btn-hero-open-calendar" title="Buka tampilan kalender bulanan">Lihat Kalender</button>
+            </div>
+            <h2 class="hero-title" id="hero-title">Jadwal Kegiatan Pagi Hari</h2>
+            <p class="hero-subtitle" id="hero-date-subtitle">Assalamu'alaikum Wr. Wb. — Mari awali pekerjaan dengan doa, tilawah, tausiah, dan semangat bersama.</p>
+          </div>
+          <div class="hero-right">
+            <div class="progress-ring-card">
+              <div class="progress-stats">
+                <span class="progress-label">Progres Briefing</span>
+                <strong class="progress-value" id="progress-text">0 / 5</strong>
+              </div>
+              <div class="progress-bar-track" aria-hidden="true">
+                <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+              </div>
+              <div class="progress-actions">
+                <button class="btn-mini" id="btn-prev-day" title="Hari kerja sebelumnya">‹ Sebelumnya</button>
+                <button class="btn-mini" id="btn-go-today" title="Kembali ke hari kerja terdekat">Hari Ini</button>
+                <button class="btn-mini" id="btn-next-day" title="Hari kerja berikutnya">Berikutnya ›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Role Jump Bar (The exact 5 requested menu items) -->
+        <div class="role-menu-bar" aria-label="Susunan Menu Kegiatan Pagi">
+          <button class="role-pill" data-scroll-role="mc">
+            <span class="role-pill-num">1</span>
+            <span>MC</span>
+          </button>
+          <span class="role-arrow" aria-hidden="true">›</span>
+          <button class="role-pill" data-scroll-role="doa">
+            <span class="role-pill-num">2</span>
+            <span>Pembaca Doa</span>
+          </button>
+          <span class="role-arrow" aria-hidden="true">›</span>
+          <button class="role-pill" data-scroll-role="quran">
+            <span class="role-pill-num">3</span>
+            <span>Baca Quran</span>
+          </button>
+          <span class="role-arrow" aria-hidden="true">›</span>
+          <button class="role-pill" data-scroll-role="tausiah">
+            <span class="role-pill-num">4</span>
+            <span>Tausiah</span>
+          </button>
+          <span class="role-arrow" aria-hidden="true">›</span>
+          <button class="role-pill" data-scroll-role="yelyel">
+            <span class="role-pill-num">5</span>
+            <span>Yel-yel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Toolbar for Selected Day -->
+      <div class="section-toolbar no-print">
+        <div>
+          <h3 class="section-heading">Susunan Acara &amp; Petugas</h3>
+          <p class="section-subtext">Centang setiap sesi saat selesai berlangsung, atau klik <strong>Edit Jadwal</strong> untuk mengganti petugas.</p>
+        </div>
+        <div class="toolbar-buttons">
+          <button class="btn btn-outline btn-sm" id="btn-reset-checks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset Centang</span>
+          </button>
+          <button class="btn btn-outline btn-sm" id="btn-clear-day" title="Kosongkan semua petugas di tanggal ini">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+            <span>Kosongkan Hari</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btn-edit-selected-day">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+            <span>Tambah / Edit Jadwal</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Sequential Cards -->
+      <div class="schedule-flow" id="today-schedule-cards">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Quick Timer / Briefing Helper -->
+      <div class="timer-strip no-print">
+        <div class="timer-info">
+          <div class="timer-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M12 2v3"/></svg>
+          </div>
+          <div>
+            <strong>Stopwatch Briefing Pagi</strong>
+            <p class="muted-small">Pantau durasi kegiatan agar tepat waktu sebelum operasional cabang dimulai.</p>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <span class="timer-display" id="stopwatch-display">00:00</span>
+          <button class="btn btn-primary btn-sm" id="btn-timer-toggle">Mulai</button>
+          <button class="btn btn-outline btn-sm" id="btn-timer-reset">Ulang</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: JADWAL MINGGUAN ================= -->
+    <section id="view-weekly" class="view-section" role="tabpanel" aria-labelledby="tab-weekly">
+      <div class="section-toolbar no-print">
+        <div>
+          <h2 class="section-heading">Jadwal Mingguan (Senin – Jumat)</h2>
+          <p class="section-subtext" id="weekly-range-label">Periode minggu berjalan</p>
+        </div>
+        <div class="toolbar-buttons">
+          <div class="date-jump-wrap" title="Pilih tanggal untuk tambah/edit jadwal">
+            <input type="date" id="input-jump-date" class="date-jump-input" aria-label="Pilih tanggal jadwal" />
+          </div>
+          <div class="week-switcher">
+            <button class="btn btn-outline btn-sm" id="btn-week-prev" aria-label="Minggu sebelumnya">‹</button>
+            <button class="btn btn-outline btn-sm" id="btn-week-current">Minggu Ini</button>
+            <button class="btn btn-outline btn-sm" id="btn-week-next" aria-label="Minggu berikutnya">›</button>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-auto-generate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></svg>
+            <span>Acak Otomatis</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="btn-print">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            <span>Cetak / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="schedule-table" id="weekly-table">
+            <thead>
+              <tr>
+                <th class="col-day">Hari &amp; Tanggal</th>
+                <th class="col-role"><span class="th-num">1</span> MC</th>
+                <th class="col-role"><span class="th-num">2</span> Pembaca Doa</th>
+                <th class="col-role"><span class="th-num">3</span> Baca Quran</th>
+                <th class="col-role"><span class="th-num">4</span> Tausiah</th>
+                <th class="col-role"><span class="th-num">5</span> Yel-yel</th>
+                <th class="col-action no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="weekly-table-body">
+              <!-- Rendered dynamically by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Data Backup Bar -->
+      <div class="backup-bar no-print">
+        <p class="muted-small">Semua perubahan jadwal tersimpan otomatis di browser ini. Anda juga dapat mencadangkan atau membagikan file jadwal.</p>
+        <div class="toolbar-buttons">
+          <button class="btn btn-outline btn-sm" id="btn-export-json">Ekspor JSON</button>
+          <label class="btn btn-outline btn-sm file-label" for="input-import-json">Impor JSON</label>
+          <input type="file" id="input-import-json" accept="application/json" hidden />
+        </div>
+      </div>
+
+      <!-- Print Footer -->
+      <div class="print-footer print-only">
+        <div class="signature-box">
+          <p>Mengetahui,</p>
+          <p><strong>Branch Manager BSI Saharjo Bidakara</strong></p>
+          <div class="signature-line"></div>
+          <p>( ........................................ )</p>
+        </div>
+        <div class="signature-box">
+          <p>Disusun oleh,</p>
+          <p><strong>Koordinator Doa Pagi / Admin</strong></p>
+          <div class="signature-line"></div>
+          <p>( ........................................ )</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: KALENDER BULANAN ================= -->
+    <section id="view-calendar" class="view-section" role="tabpanel" aria-labelledby="tab-calendar">
+      <div class="section-toolbar no-print">
+        <div>
+          <h2 class="section-heading">Kalender Jadwal Bulanan</h2>
+          <p class="section-subtext">Pilih tanggal pada kalender untuk melihat susunan petugas, menambah jadwal, atau mengedit kegiatan.</p>
+        </div>
+        <div class="toolbar-buttons">
+          <div class="week-switcher">
+            <button class="btn btn-outline btn-sm" id="btn-cal-prev" aria-label="Bulan sebelumnya">‹</button>
+            <button class="btn btn-outline btn-sm" id="btn-cal-today">Bulan Ini</button>
+            <button class="btn btn-outline btn-sm" id="btn-cal-next" aria-label="Bulan berikutnya">›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calendar-layout">
+        <div class="card calendar-card">
+          <div class="calendar-header">
+            <h3 class="calendar-month-title" id="cal-month-title">Desember 2026</h3>
+            <div class="calendar-legend" aria-label="Keterangan status jadwal">
+              <span class="legend-item"><span class="legend-dot is-today"></span>Hari Ini</span>
+              <span class="legend-item"><span class="legend-dot is-full"></span>Lengkap (5/5)</span>
+              <span class="legend-item"><span class="legend-dot is-partial"></span>Sebagian</span>
+              <span class="legend-item"><span class="legend-dot is-empty"></span>Kosong</span>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Sen</span>
+            <span>Sel</span>
+            <span>Rab</span>
+            <span>Kam</span>
+            <span>Jum</span>
+            <span class="is-weekend">Sab</span>
+            <span class="is-weekend">Min</span>
+          </div>
+
+          <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Kalender bulanan jadwal doa pagi">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </div>
+
+        <aside class="card calendar-detail-card" aria-live="polite">
+          <div class="cal-detail-top">
+            <div>
+              <span class="cal-detail-badge" id="cal-detail-badge">Tanggal Dipilih</span>
+              <h3 class="cal-detail-date" id="cal-detail-date">-</h3>
+              <p class="cal-detail-time" id="cal-detail-time">07.30 – 08.00 WIB</p>
+            </div>
+          </div>
+
+          <div class="cal-detail-list" id="cal-detail-list">
+            <!-- 5 sequential roles rendered dynamically -->
+          </div>
+
+          <div class="cal-detail-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-cal-edit-day">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+              <span>Tambah / Edit Jadwal</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-cal-open-today-view">Buka Detail Harian</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-cal-copy-wa">Salin WA</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: DAFTAR PETUGAS ================= -->
+    <section id="view-staff" class="view-section" role="tabpanel" aria-labelledby="tab-staff">
+      <div class="section-toolbar">
+        <div>
+          <h2 class="section-heading">Daftar Petugas Cabang</h2>
+          <p class="section-subtext">Kelola nama pegawai yang bertugas dalam rotasi jadwal pagi. Data ini otomatis muncul di dropdown &amp; fitur Acak Otomatis.</p>
+        </div>
+      </div>
+
+      <div class="staff-layout">
+        <div class="card form-card" id="staff-form-card">
+          <div class="form-card-head">
+            <h3 class="card-title" id="staff-form-title">Tambah Petugas Baru</h3>
+            <span class="edit-mode-pill" id="staff-edit-badge" hidden>Mode Edit</span>
+          </div>
+          <form id="form-add-staff" class="stack-form">
+            <input type="hidden" id="staff-edit-id" value="" />
+            <div class="form-group">
+              <label for="staff-name">Nama Lengkap / Panggilan</label>
+              <input type="text" id="staff-name" placeholder="Contoh: Ahmad Fauzi" required maxlength="60" />
+            </div>
+            <div class="form-group">
+              <label for="staff-role">Jabatan / Divisi</label>
+              <select id="staff-role">
+                <option value="Branch Manager">Branch Manager</option>
+                <option value="Branch Operation & Service Manager">Branch Operation &amp; Service Manager</option>
+                <option value="Customer Service">Customer Service</option>
+                <option value="Teller">Teller</option>
+                <option value="Relationship Manager">Relationship Manager</option>
+                <option value="Sales / Marketing">Sales / Marketing</option>
+                <option value="Back Office / Admin">Back Office / Admin</option>
+                <option value="Security / Pramubakti">Security / Pramubakti</option>
+                <option value="Pegawai">Pegawai</option>
+              </select>
+            </div>
+            <label class="checkbox-inline" id="staff-sync-wrap" hidden>
+              <input type="checkbox" id="staff-sync-schedules" checked />
+              <span>Perbarui juga nama ini di semua jadwal yang sudah ada</span>
+            </label>
+            <div class="form-btn-row">
+              <button type="submit" class="btn btn-primary" id="btn-staff-submit">Tambah ke Daftar</button>
+              <button type="button" class="btn btn-outline" id="btn-staff-cancel-edit" hidden>Batal</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head-row">
+            <h3 class="card-title">Pegawai Terdaftar (<span id="staff-count">0</span>)</h3>
+            <input type="search" id="staff-search" class="search-input" placeholder="Cari nama atau jabatan..." />
+          </div>
+          <div class="staff-grid" id="staff-list">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: PANDUAN & TEKS ================= -->
+    <section id="view-guide" class="view-section" role="tabpanel" aria-labelledby="tab-guide">
+      <div class="section-toolbar">
+        <div>
+          <h2 class="section-heading">Panduan Susunan Acara &amp; Teks</h2>
+          <p class="section-subtext">Urutan resmi kegiatan pagi sebelum mulai bekerja. Klik tombol <strong>Simpan Perubahan</strong> jika Anda menyesuaikan teks doa, catatan, atau yel-yel cabang.</p>
+        </div>
+        <div class="toolbar-buttons">
+          <button class="btn btn-primary btn-sm" id="btn-save-guides">Simpan Teks Panduan</button>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <!-- 1. MC -->
+        <article class="guide-card" data-role="mc">
+          <div class="guide-header">
+            <span class="step-badge role-mc">1</span>
+            <div>
+              <h3>MC (Pembawa Acara)</h3>
+              <p class="muted-small">Estimasi durasi: ± 2–3 menit</p>
+            </div>
+          </div>
+          <textarea id="guide-mc" class="guide-textarea" rows="6"></textarea>
+        </article>
+
+        <!-- 2. Pembaca Doa -->
+        <article class="guide-card" data-role="doa">
+          <div class="guide-header">
+            <span class="step-badge role-doa">2</span>
+            <div>
+              <h3>Pembaca Doa</h3>
+              <p class="muted-small">Estimasi durasi: ± 3–5 menit</p>
+            </div>
+          </div>
+          <div class="arabic-box">
+            <p class="arabic-text" dir="rtl" lang="ar">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا</p>
+            <p class="latin-text">“Allahumma inni as’aluka ‘ilman naafi’an, wa rizqan thayyiban, wa ‘amalan mutaqabbalan.”</p>
+            <p class="meaning-text">Artinya: Ya Allah, sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik (halal), dan amalan yang diterima.</p>
+          </div>
+          <div class="arabic-box">
+            <p class="arabic-text" dir="rtl" lang="ar">رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي</p>
+            <p class="latin-text">“Rabbisyrah li shadri, wa yassir li amri, wahlul ‘uqdatan min lisani, yafqahu qauli.”</p>
+            <p class="meaning-text">Artinya: Ya Tuhanku, lapangkanlah dadaku, mudahkanlah urusanku, dan lepaskanlah kekakuan dari lidahku agar mereka mengerti perkataanku.</p>
+          </div>
+          <textarea id="guide-doa" class="guide-textarea" rows="3" placeholder="Tambahkan doa khusus cabang..."></textarea>
+        </article>
+
+        <!-- 3. Baca Quran -->
+        <article class="guide-card" data-role="quran">
+          <div class="guide-header">
+            <span class="step-badge role-quran">3</span>
+            <div>
+              <h3>Baca Quran (Tilawah)</h3>
+              <p class="muted-small">Estimasi durasi: ± 5–7 menit</p>
+            </div>
+          </div>
+          <textarea id="guide-quran" class="guide-textarea" rows="5"></textarea>
+        </article>
+
+        <!-- 4. Tausiah -->
+        <article class="guide-card" data-role="tausiah">
+          <div class="guide-header">
+            <span class="step-badge role-tausiah">4</span>
+            <div>
+              <h3>Tausiah Singkat</h3>
+              <p class="muted-small">Estimasi durasi: ± 7–10 menit</p>
+            </div>
+          </div>
+          <textarea id="guide-tausiah" class="guide-textarea" rows="5"></textarea>
+        </article>
+
+        <!-- 5. Yel-yel -->
+        <article class="guide-card guide-card-wide" data-role="yelyel">
+          <div class="guide-header">
+            <span class="step-badge role-yelyel">5</span>
+            <div>
+              <h3>Yel-yel Semangat Pagi (Penutup)</h3>
+              <p class="muted-small">Estimasi durasi: ± 2–3 menit — dilakukan bersama di akhir sesi sebelum memulai layanan.</p>
+            </div>
+          </div>
+          <textarea id="guide-yelyel" class="guide-textarea" rows="6"></textarea>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <p><strong>Bank Syariah Indonesia — Saharjo Bidakara</strong> • Jadwal Doa Pagi &amp; Briefing</p>
+      <p class="muted-small">Susunan: MC → Pembaca Doa → Baca Quran → Tausiah → Yel-yel</p>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: EDIT JADWAL HARIAN ================= -->
+  <div class="modal-backdrop" id="modal-edit-day" role="dialog" aria-modal="true" aria-labelledby="modal-edit-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">Atur Petugas &amp; Waktu</span>
+          <h3 id="modal-edit-title">Edit Jadwal Pagi</h3>
+        </div>
+        <button class="icon-btn" id="btn-close-edit-modal" aria-label="Tutup">&times;</button>
+      </div>
+
+      <form id="form-edit-day" class="modal-body">
+        <input type="hidden" id="edit-date-key" />
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="edit-time-start">Jam Mulai (WIB)</label>
+            <input type="time" id="edit-time-start" value="07:30" required />
+          </div>
+          <div class="form-group">
+            <label for="edit-time-end">Jam Selesai (WIB)</label>
+            <input type="time" id="edit-time-end" value="08:00" required />
+          </div>
+        </div>
+
+        <div class="edit-role-box role-border-mc">
+          <div class="edit-role-head">
+            <span class="step-badge step-badge-sm role-mc">1</span>
+            <strong>MC (Pembawa Acara)</strong>
+            <button type="button" class="btn-clear-field" data-clear-target="edit-mc" title="Hapus / kosongkan MC">Kosongkan</button>
+          </div>
+          <input type="text" id="edit-mc" list="staff-datalist" placeholder="Pilih atau ketik nama MC" />
+        </div>
+
+        <div class="edit-role-box role-border-doa">
+          <div class="edit-role-head">
+            <span class="step-badge step-badge-sm role-doa">2</span>
+            <strong>Pembaca Doa</strong>
+            <button type="button" class="btn-clear-field" data-clear-target="edit-doa" title="Hapus / kosongkan Pembaca Doa">Kosongkan</button>
+          </div>
+          <input type="text" id="edit-doa" list="staff-datalist" placeholder="Pilih atau ketik nama Pembaca Doa" />
+        </div>
+
+        <div class="edit-role-box role-border-quran">
+          <div class="edit-role-head">
+            <span class="step-badge step-badge-sm role-quran">3</span>
+            <strong>Baca Quran (Tilawah)</strong>
+            <button type="button" class="btn-clear-field" data-clear-target="edit-quran,edit-quran-note" title="Hapus / kosongkan Baca Quran">Kosongkan</button>
+          </div>
+          <div class="form-row-2">
+            <input type="text" id="edit-quran" list="staff-datalist" placeholder="Nama pembaca Al-Qur'an" />
+            <input type="text" id="edit-quran-note" placeholder="Surat &amp; Ayat (mis. Al-Mulk 1–10)" />
+          </div>
+        </div>
+
+        <div class="edit-role-box role-border-tausiah">
+          <div class="edit-role-head">
+            <span class="step-badge step-badge-sm role-tausiah">4</span>
+            <strong>Tausiah</strong>
+            <button type="button" class="btn-clear-field" data-clear-target="edit-tausiah,edit-tausiah-note" title="Hapus / kosongkan Tausiah">Kosongkan</button>
+          </div>
+          <div class="form-row-2">
+            <input type="text" id="edit-tausiah" list="staff-datalist" placeholder="Nama pemberi tausiah" />
+            <input type="text" id="edit-tausiah-note" placeholder="Tema singkat (mis. Amanah dalam Bekerja)" />
+          </div>
+        </div>
+
+        <div class="edit-role-box role-border-yelyel">
+          <div class="edit-role-head">
+            <span class="step-badge step-badge-sm role-yelyel">5</span>
+            <strong>Yel-yel (Penutup)</strong>
+            <button type="button" class="btn-clear-field" data-clear-target="edit-yelyel,edit-yelyel-note" title="Hapus / kosongkan Yel-yel">Kosongkan</button>
+          </div>
+          <div class="form-row-2">
+            <input type="text" id="edit-yelyel" list="staff-datalist" placeholder="Pemimpin yel-yel" />
+            <input type="text" id="edit-yelyel-note" placeholder="Keterangan (mis. Yel-yel BSI &amp; AKHLAK)" />
+          </div>
+        </div>
+
+        <label class="checkbox-inline">
+          <input type="checkbox" id="edit-auto-add-staff" checked />
+          <span>Otomatis tambahkan nama baru ke Daftar Petugas jika belum terdaftar</span>
+        </label>
+
+        <datalist id="staff-datalist"></datalist>
+
+        <div class="modal-footer modal-footer-split">
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btn-modal-clear-all">Kosongkan Semua</button>
+          <div class="modal-footer-right">
+            <button type="button" class="btn btn-outline" id="btn-cancel-edit">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Jadwal</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= OVERLAY: MODE LAYAR / TV ================= -->
+  <div class="presentation-overlay" id="presentation-overlay" hidden>
+    <div class="presentation-topbar">
+      <div class="presentation-brand">
+        <img src="bsi-logo-white.svg" alt="BSI Bank Syariah Indonesia" class="pres-bsi-logo" />
+        <span>• Saharjo Bidakara — Jadwal Doa Pagi &amp; Morning Briefing</span>
+      </div>
+      <div class="presentation-clock-wrap">
+        <span id="pres-clock">07:30:00</span>
+        <button class="btn-pres-close" id="btn-close-presentation" aria-label="Tutup Mode Layar">Tutup (Esc)</button>
+      </div>
+    </div>
+    <div class="presentation-body">
+      <div class="presentation-heading">
+        <p class="pres-greeting">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+        <h2 id="pres-date">Senin, 21 Desember 2026</h2>
+        <span class="pres-time-range" id="pres-time-range">07.30 – 08.00 WIB</span>
+      </div>
+      <div class="presentation-grid" id="presentation-grid">
+        <!-- Rendered dynamically -->
+      </div>
+      <p class="pres-footer-note">Susunan Kegiatan: MC • Pembaca Doa • Baca Quran • Tausiah • Yel-yel</p>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

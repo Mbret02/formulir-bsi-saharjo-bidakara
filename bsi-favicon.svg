@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Logo BSI">
+  <defs>
+    <linearGradient id="bsiBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00B5AE"/>
+      <stop offset="55%" stop-color="#009B95"/>
+      <stop offset="100%" stop-color="#006B64"/>
+    </linearGradient>
+    <linearGradient id="bsiGold" x1="80" y1="12" x2="118" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#F8AD3C"/>
+      <stop offset="100%" stop-color="#E0860B"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bsiBg)"/>
+  <!-- Subtle inner border highlight -->
+  <rect x="2" y="2" width="124" height="124" rx="26" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
+  <!-- BSI Wordmark -->
+  <text x="15" y="100" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" letter-spacing="-2.5" fill="#FFFFFF">BSI</text>
+  <!-- Authentic 5-point gold star spark above I -->
+  <path d="M95 16 L99.6 28.4 L112.8 27.6 L103 36.2 L106.8 49 L95 41.8 L83.2 49 L87 36.2 L77.2 27.6 L90.4 28.4 Z" fill="url(#bsiGold)"/>
+</svg>

@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulir Permohonan Cicil Emas (CTKBS1061) | BSI Saharjo Bidakara</title>
+  <link rel="icon" type="image/svg+xml" href="bsi-favicon.svg" />
+  <link rel="apple-touch-icon" href="bsi-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portal-theme.css" />
+  <style>
+    :root {
+      --bsi-green-dark: #00665e;
+      --bsi-green: #007d73;
+      --bsi-green-mid: #009286;
+      --bsi-green-light: #e4f2f0;
+      --bsi-gold: #f5a623;
+      --bsi-gold-deep: #df8e0e;
+      --border-color: #4f5f5c;
+      --line-color: #5c6966;
+      --text-main: #18201e;
+      --text-muted: #465350;
+      --ink-color: #0e2444;
+      --ui-bg: #e7eeeb;
+      --ui-border: #cfdad5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+      background: var(--ui-bg);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= SCREEN TOOLBAR (NOT PRINTED) ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0c5847;
+      color: #ffffff;
+      border-bottom: 3px solid var(--bsi-gold);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
+      padding: 8px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .toolbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .toolbar-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bsi-gold);
+      flex-shrink: 0;
+    }
+
+    .toolbar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .toolbar-subtitle {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* 2-MENU FORM SWITCHER */
+    .menu-tabs {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .menu-tab {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 11.2px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .menu-tab:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .menu-tab.is-active {
+      background: #ffffff;
+      color: #0c5847;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+      font-weight: 700;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .save-status {
+      font-size: 10.5px;
+      color: #d6f5ec;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4.5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5.5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn svg { width: 13.5px; height: 13.5px; flex-shrink: 0; }
+
+    .btn-primary {
+      background: var(--bsi-gold);
+      border-color: var(--bsi-gold-deep);
+      color: #16241f;
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: #ffb63b; }
+    .btn-danger:hover { background: rgba(220, 53, 69, 0.85); }
+
+    .helper-strip {
+      max-width: 1320px;
+      margin: 8px auto 0;
+      padding: 4px 16px;
+      font-size: 11px;
+      color: #2f423c;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .helper-tips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .helper-tips strong { color: #0c5847; }
+
+    .page-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .page-jump a {
+      text-decoration: none;
+      font-size: 10.8px;
+      font-weight: 600;
+      color: #0c5847;
+      background: #ffffff;
+      border: 1px solid var(--ui-border);
+      padding: 2.5px 8px;
+      border-radius: 5px;
+    }
+
+    .page-jump a:hover { background: #e6f2ee; }
+
+    .zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid var(--ui-border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #243b34;
+    }
+
+    .zoom-controls button {
+      border: none;
+      background: transparent;
+      color: #0d5c49;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .zoom-controls button:hover { background: #e6f2ee; }
+
+    /* ================= STAGE & A4 LANDSCAPE SHEETS ================= */
+    .stage {
+      padding: 10px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .paper-scale-wrap {
+      transform-origin: top center;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sheet-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0c5847;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: -12px;
+      padding-left: 2px;
+    }
+
+    .sheet {
+      width: 297mm;
+      height: 210mm;
+      background: #ffffff;
+      box-shadow: 0 10px 32px rgba(13, 38, 32, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 4.5mm 6mm 3.5mm 6mm;
+      color: var(--text-main);
+    }
+
+    /* ================= SHARED FORM CONTROLS ================= */
+    .line-in {
+      border: none;
+      border-bottom: 0.65px solid var(--line-color);
+      background: transparent;
+      font-family: inherit;
+      font-size: 6.2pt;
+      font-weight: 500;
+      color: var(--ink-color);
+      padding: 0 1.5px 0.3px 1.5px;
+      height: 3.1mm;
+      line-height: 1.1;
+      outline: none;
+      border-radius: 0;
+      min-width: 0;
+      width: 100%;
+    }
+    .line-in:focus {
+      background: rgba(0, 125, 115, 0.07);
+      border-bottom-color: var(--bsi-green-dark);
+    }
+
+    .line-in-sm {
+      height: 2.75mm;
+      font-size: 5.8pt;
+    }
+
+    .line-in-inline {
+      width: auto;
+      flex: none;
+      display: inline-block;
+      vertical-align: bottom;
+    }
+
+    .cb {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9mm;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      font-size: 5.9pt;
+      line-height: 1.15;
+    }
+
+    .cb input[type="checkbox"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .cb-sq {
+      width: 2.85mm;
+      height: 2.85mm;
+      border: 0.75px solid #4d5d5a;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cb-sq svg {
+      width: 2.2mm;
+      height: 2.2mm;
+      stroke: var(--ink-color);
+      stroke-width: 3;
+      fill: none;
+      opacity: 0;
+    }
+
+    .cb input:checked + .cb-sq svg { opacity: 1; }
+    .cb:hover .cb-sq { border-color: var(--bsi-green-dark); }
+
+    /* Circle checkboxes for "( ) 10 gram" etc. */
+    .cb-round .cb-sq {
+      border-radius: 50%;
+    }
+
+    .sec-bar {
+      background: linear-gradient(90deg, #006f66 0%, #00897d 100%);
+      color: #ffffff;
+      font-size: 7.2pt;
+      font-weight: 700;
+      padding: 0.85mm 2.2mm;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 0.4mm;
+    }
+
+    .sec-bar-sub {
+      background: linear-gradient(90deg, #00867a 0%, #269d92 100%);
+      color: #ffffff;
+      font-size: 6.4pt;
+      font-weight: 700;
+      padding: 0.6mm 2mm;
+      line-height: 1.15;
+    }
+
+    .sec-bar .bar-note {
+      font-size: 5.5pt;
+      font-weight: 600;
+      font-style: italic;
+      color: #e4faf7;
+    }
+
+    .b-box {
+      border: 0.65px solid var(--border-color);
+      border-top: none;
+      padding: 1.1mm 1.8mm 1.1mm 1.8mm;
+    }
+
+    .b-box-full {
+      border: 0.65px solid var(--border-color);
+      padding: 1.1mm 1.8mm;
+    }
+
+    .frow {
+      display: flex;
+      align-items: flex-end;
+      gap: 1mm;
+      margin-bottom: 0.55mm;
+      font-size: 5.9pt;
+      line-height: 1.18;
+    }
+    .frow:last-child { margin-bottom: 0; }
+
+    .flbl {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding-bottom: 0.25mm;
+    }
+
+    /* ================= PAGE 1 HEADER ================= */
+    .p1-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4mm;
+      margin-bottom: 1.2mm;
+      flex-shrink: 0;
+    }
+
+    .p1-header-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8mm;
+    }
+
+    .p1-banner {
+      background: linear-gradient(105deg, #006b62 0%, #00857a 72%, #1ca093 100%);
+      color: #ffffff;
+      padding: 2mm 4mm 2mm 3.2mm;
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 0.005em;
+      clip-path: polygon(0 0, 100% 0, 96.5% 100%, 0 100%);
+      line-height: 1.1;
+    }
+
+    .p1-meta-line {
+      display: flex;
+      align-items: flex-end;
+      gap: 5mm;
+      font-size: 6.4pt;
+      padding-left: 1mm;
+    }
+
+    .p1-bismillah {
+      font-style: italic;
+      font-weight: 600;
+      font-size: 7.4pt;
+      color: #0b4e48;
+      white-space: nowrap;
+    }
+
+    .p1-print-note {
+      font-size: 6pt;
+      font-weight: 700;
+      color: var(--text-main);
+      padding-left: 1mm;
+    }
+
+    .p1-header-right {
+      width: 66mm;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.4mm;
+    }
+
+    .bsi-logo {
+      display: flex;
+      align-items: center;
+      gap: 2.2mm;
+      padding-top: 0.4mm;
+    }
+
+    .bsi-word {
+      position: relative;
+      font-size: 23pt;
+      font-weight: 800;
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      color: #007d73;
+    }
+
+    .bsi-star {
+      position: absolute;
+      top: -2.8mm;
+      right: -1.7mm;
+      width: 4.5mm;
+      height: 4.5mm;
+    }
+
+    .bsi-sub {
+      display: flex;
+      flex-direction: column;
+      font-size: 7.9pt;
+      font-weight: 700;
+      line-height: 1.08;
+      color: #006b62;
+      margin-left: 0.8mm;
+      margin-top: 1.1mm;
+      letter-spacing: 0.015em;
+    }
+
+    .p1-date-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.2mm;
+      width: 46mm;
+      font-size: 6.4pt;
+    }
+
+    /* ================= PAGE 1 TWO-COLUMN BODY ================= */
+    .p1-cols {
+      display: grid;
+      grid-template-columns: 141mm 1fr;
+      gap: 3.6mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.45mm;
+      min-height: 0;
+    }
+
+    /* INFO UMUM */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 0.72fr 0.88fr 1.2fr;
+      column-gap: 1.8mm;
+      row-gap: 0.85mm;
+      margin-top: 0.8mm;
+    }
+
+    /* PERMOHONAN NASABAH */
+    .pm-grid {
+      display: grid;
+      grid-template-columns: 24.5mm 1fr;
+      row-gap: 0.9mm;
+      column-gap: 1.5mm;
+      font-size: 5.9pt;
+      align-items: center;
+    }
+    .pm-lbl { font-weight: 700; }
+    .pm-opts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7mm 2.3mm;
+    }
+
+    /* DATA PRIBADI / PASANGAN */
+    .dp-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55mm;
+    }
+    .dp-note {
+      font-size: 5pt;
+      color: var(--text-muted);
+      line-height: 1;
+      display: block;
+    }
+
+    /* DATA PEKERJAAN / USAHA */
+    .job-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2mm;
+    }
+    .job-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5mm;
+    }
+    .job-col-title {
+      font-size: 6pt;
+      font-weight: 700;
+      color: #0b5c54;
+      margin-bottom: 0.25mm;
+    }
+    .job-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5mm 1.5mm;
+      margin-bottom: 0.35mm;
+    }
+    .job-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5mm;
+    }
+    .job-footnote {
+      display: flex;
+      justify-content: space-between;
+      font-size: 4.9pt;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 0.5mm;
+    }
+
+    /* ASURANSI BOX */
+    .asuransi-box {
+      border: 0.65px solid var(--border-color);
+      padding: 1.1mm 1.8mm;
+      background: #f9fcfb;
+    }
+    .asuransi-title {
+      font-size: 6pt;
+      font-weight: 700;
+      margin-bottom: 0.35mm;
+    }
+    .asuransi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2mm;
+      font-size: 5.5pt;
+      line-height: 1.18;
+    }
+    .asuransi-sub {
+      font-size: 5pt;
+      color: var(--text-muted);
+      margin-top: 0.25mm;
+    }
+
+    .p1-left-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8mm;
+    }
+    .single-acct-note {
+      border: 0.65px solid var(--border-color);
+      padding: 0.7mm 2mm;
+      font-size: 5.2pt;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      width: fit-content;
+    }
+    .form-code-p1 {
+      font-size: 5.1pt;
+      font-weight: 600;
+      color: #2f3b38;
+      letter-spacing: 0.02em;
+    }
+
+    /* RIGHT COLUMN: KYC & AML */
+    .kyc-intro {
+      font-size: 4.85pt;
+      line-height: 1.24;
+      text-align: justify;
+      margin-bottom: 0.8mm;
+      color: #222c2a;
+    }
+    .kyc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 5.2pt;
+      line-height: 1.2;
+    }
+    .kyc-table td {
+      vertical-align: top;
+      padding: 0.38mm 0.4mm;
+    }
+    .kyc-table td.k-no { width: 3.4mm; font-weight: 600; }
+    .kyc-table td.k-q { padding-right: 1.5mm; }
+    .kyc-table td.k-ya { width: 29mm; }
+    .kyc-table td.k-tdk { width: 11mm; }
+    .kyc-ya-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.8mm;
+    }
+
+    /* RIGHT COLUMN: DISCLOSURE */
+    .disc-wrap {
+      font-size: 5.2pt;
+      line-height: 1.3;
+      text-align: justify;
+      color: #1f2826;
+    }
+    .disc-intro {
+      font-weight: 600;
+      margin-bottom: 0.4mm;
+    }
+    .disc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38mm;
+    }
+    .disc-list li {
+      display: flex;
+      gap: 1.2mm;
+    }
+    .disc-num {
+      flex-shrink: 0;
+      width: 2.6mm;
+      font-weight: 600;
+    }
+    .disc-sub {
+      margin-top: 0.25mm;
+      margin-left: 1mm;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2mm;
+    }
+    .disc-sub-row {
+      display: flex;
+      gap: 1mm;
+    }
+    .disc-sub-lbl {
+      flex-shrink: 0;
+      width: 2.8mm;
+    }
+
+    /* RIGHT BOTTOM SIGNATURE AREA */
+    .p1-sign-row {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1.32fr 0.85fr 0.85fr;
+      gap: 2.4mm;
+      align-items: stretch;
+      padding-top: 0.8mm;
+    }
+    .akad-note {
+      border: 0.65px solid var(--border-color);
+      padding: 1.2mm 1.8mm;
+      font-size: 4.95pt;
+      line-height: 1.28;
+      display: flex;
+      align-items: center;
+      text-align: justify;
+      background: #f9fcfb;
+    }
+    .sig-slot {
+      position: relative;
+      height: 16.5mm;
+      border-bottom: 0.7px solid #2b3533;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      cursor: crosshair;
+      background: #ffffff;
+    }
+    .sig-slot.sig-slot-box {
+      border: 0.65px solid var(--border-color);
+      height: 18mm;
+    }
+    .sig-slot canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .sig-slot-label {
+      font-size: 5.2pt;
+      font-weight: 600;
+      text-align: center;
+      padding-top: 0.45mm;
+      line-height: 1.15;
+    }
+    .sig-slot-sub {
+      font-size: 4.6pt;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+    .sig-hint {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 5pt;
+      color: rgba(80, 95, 90, 0.36);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .sig-slot.has-ink .sig-hint { display: none; }
+    .sig-controls {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      display: flex;
+      gap: 2px;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 4;
+    }
+    .sig-slot:hover .sig-controls { opacity: 1; }
+    .sig-mini {
+      border: 1px solid rgba(12, 88, 71, 0.35);
+      background: rgba(255, 255, 255, 0.94);
+      color: #0c5847;
+      font-size: 5pt;
+      font-weight: 700;
+      padding: 0.5px 3px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .sig-mini.del {
+      color: #b42318;
+      border-color: rgba(180, 35, 24, 0.35);
+    }
+
+    /* ================= PAGE 2 LAYOUT ================= */
+    .p2-title {
+      font-size: 10pt;
+      font-weight: 800;
+      color: #00665e;
+      letter-spacing: 0.015em;
+      margin-bottom: 1.6mm;
+      border-bottom: 1.6px solid #007d73;
+      padding-bottom: 0.8mm;
+      flex-shrink: 0;
+    }
+
+    .p2-cols {
+      display: grid;
+      grid-template-columns: 141mm 1fr;
+      gap: 3.8mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* CHECKLIST TABLES (RAC & FORM REVIEW) */
+    .chk-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 0.65px solid var(--border-color);
+      font-size: 5.35pt;
+      line-height: 1.2;
+    }
+    .chk-table thead th {
+      background: #e4f2f0;
+      color: #084d47;
+      font-weight: 700;
+      border: 0.65px solid var(--border-color);
+      padding: 0.7mm 1mm;
+      text-align: center;
+      font-size: 5.6pt;
+    }
+    .chk-table tbody td {
+      border: 0.65px solid var(--border-color);
+      padding: 0.6mm 1.1mm;
+      vertical-align: top;
+    }
+    .chk-table td.c-no { width: 5.2mm; text-align: center; font-weight: 600; }
+    .chk-table td.c-yn { width: 7.2mm; text-align: center; vertical-align: middle; }
+
+    .mini-rate-tbl {
+      border-collapse: collapse;
+      font-size: 4.9pt;
+      margin: 0.5mm 0 0.7mm 3mm;
+      width: 92%;
+    }
+    .mini-rate-tbl th, .mini-rate-tbl td {
+      border: 0.5px solid #6b7b77;
+      padding: 0.35mm 1mm;
+      text-align: center;
+    }
+    .mini-rate-tbl th {
+      background: #eef6f5;
+      font-weight: 700;
+    }
+
+    /* NOTA ANALISA PEMBIAYAAN */
+    .nap-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 4mm;
+      margin-bottom: 1.2mm;
+      font-size: 6pt;
+    }
+    .nap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+      font-size: 5.6pt;
+    }
+    .nap-sec-title {
+      font-size: 5.9pt;
+      font-weight: 700;
+      color: #00665e;
+      border-bottom: 0.6px solid #88b5b0;
+      padding-bottom: 0.25mm;
+      margin-top: 1.1mm;
+      margin-bottom: 0.55mm;
+    }
+    .nap-sec-title:first-child { margin-top: 0; }
+
+    .nap-row {
+      display: grid;
+      grid-template-columns: 29mm 2.2mm 1fr;
+      align-items: flex-end;
+      gap: 0.5mm;
+      margin-bottom: 0.55mm;
+      line-height: 1.15;
+    }
+    .nap-row-rp {
+      display: grid;
+      grid-template-columns: 29mm 2.2mm 4.2mm 1fr;
+      align-items: flex-end;
+      gap: 0.5mm;
+      margin-bottom: 0.55mm;
+      line-height: 1.15;
+    }
+    .nap-checks-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55mm 2mm;
+      margin-bottom: 0.6mm;
+    }
+    .nap-note {
+      font-size: 4.85pt;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* VERIFIKASI PENGHASILAN */
+    .verif-grid {
+      display: grid;
+      grid-template-columns: 1fr 31mm;
+      gap: 2.5mm;
+      align-items: center;
+    }
+    .verif-text {
+      font-size: 5.55pt;
+      line-height: 1.32;
+      text-align: justify;
+    }
+
+    /* MEMO PENCAIRAN */
+    .memo-text {
+      font-size: 5.6pt;
+      line-height: 1.42;
+      margin-bottom: 1.1mm;
+    }
+    .memo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.45mm;
+      font-size: 5.5pt;
+      line-height: 1.56;
+    }
+    .memo-list li {
+      display: flex;
+      gap: 1.2mm;
+      align-items: flex-start;
+    }
+    .memo-letter {
+      flex-shrink: 0;
+      width: 2.8mm;
+      font-weight: 700;
+    }
+    .m-in {
+      border: none;
+      border-bottom: 0.65px solid #3f4e4a;
+      background: transparent;
+      font-family: inherit;
+      font-size: 5.5pt;
+      font-weight: 500;
+      color: var(--ink-color);
+      padding: 0 1px;
+      height: 2.7mm;
+      outline: none;
+      display: inline-block;
+      vertical-align: baseline;
+    }
+    .m-in:focus { background: rgba(0, 125, 115, 0.08); }
+
+    /* PAGE 2 SIGNATURES */
+    .p2-sign-section {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8mm;
+    }
+    .p2-sign-groups {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.8mm;
+    }
+    .p2-sign-group {
+      border: 0.65px solid var(--border-color);
+      padding: 1.1mm 1.8mm 1.3mm 1.8mm;
+    }
+    .p2-sg-title {
+      font-size: 5.6pt;
+      font-weight: 700;
+      color: #00665e;
+      margin-bottom: 0.3mm;
+    }
+    .p2-sg-desc {
+      font-size: 4.75pt;
+      line-height: 1.24;
+      color: #2b3533;
+      margin-bottom: 1.2mm;
+      text-align: justify;
+    }
+    .p2-sg-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.8mm;
+    }
+    .p2-sig-role {
+      font-size: 5.4pt;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.2mm;
+    }
+    .p2-sig-name {
+      margin-top: 0.4mm;
+      text-align: center;
+      font-size: 4.85pt;
+      color: var(--text-muted);
+    }
+    .p2-sign-foot {
+      font-size: 4.9pt;
+      font-style: italic;
+      color: #2f3b38;
+    }
+
+    /* ================= MODAL (SCREEN ONLY) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 28, 24, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      padding: 16px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 10px;
+      width: min(520px, 100%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+    .modal-header {
+      background: #0c5847;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h3 { font-size: 14px; font-weight: 700; }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-body { padding: 16px; }
+    .modal-canvas-wrap {
+      border: 1.5px dashed #8fa39d;
+      border-radius: 8px;
+      background: #fbfcfc;
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+    #modal-sig-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid #e4ece9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #cbd7d3;
+      background: #ffffff;
+      color: #1f332d;
+      cursor: pointer;
+    }
+    .modal-btn:hover { background: #f0f5f3; }
+    .modal-btn.save {
+      background: #0c5847;
+      border-color: #0c5847;
+      color: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #14362e;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 400;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ================= EXACT A4 LANDSCAPE PRINT ================= */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 297mm;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print { display: none !important; }
+
+      .stage {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+
+      .paper-scale-wrap {
+        transform: none !important;
+        gap: 0 !important;
+        margin: 0 !important;
+      }
+
+      .sheet {
+        width: 297mm !important;
+        height: 210mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .sheet:last-of-type {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      .line-in:focus, .m-in:focus { background: transparent !important; }
+      .sig-hint, .sig-controls { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SCREEN TOOLBAR (2 MENU FORMULIR) ================= -->
+  <header class="toolbar no-print">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+        <div class="toolbar-brand">
+          <img src="bsi-logo-white.svg" alt="BSI Bank Syariah Indonesia" class="brand-bsi-logo" />
+          <span class="brand-vsep" aria-hidden="true"></span>
+          <div>
+            <div class="toolbar-title">Saharjo Bidakara</div>
+            <div class="toolbar-subtitle">Portal Formulir Digital</div>
+          </div>
+        </div>
+        <nav class="menu-tabs" aria-label="Menu Formulir">
+          <a class="menu-tab" href="formulir-layanan-nasabah.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Layanan Nasabah</span>
+            <span class="tab-code">14OSG015</span>
+          </a>
+          <a class="menu-tab is-active" href="formulir-cicil-emas.html" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Cicil Emas</span>
+            <span class="tab-code">CTKBS1061</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="toolbar-actions">
+        <span class="save-status" id="save-status">Draft otomatis aktif</span>
+        <button type="button" class="btn" id="btn-fill-branch" title="Isi otomatis Cabang BSI Saharjo Bidakara">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+          Isi Cabang
+        </button>
+        <button type="button" class="btn" id="btn-fill-today" title="Isi tanggal hari ini">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Tanggal Hari Ini
+        </button>
+        <button type="button" class="btn btn-danger" id="btn-reset" title="Kosongkan seluruh isian">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Reset
+        </button>
+        <button type="button" class="btn btn-primary" id="btn-print" title="Cetak 2 lembar A4 Landscape atau simpan sebagai PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="helper-strip no-print">
+    <div class="helper-tips">
+      <span class="page-jump">
+        <strong>Loncat:</strong>
+        <a href="#hal-1">Hal. 1 — Nasabah</a>
+        <a href="#hal-2">Hal. 2 — Petugas Bank</a>
+      </span>
+      <span>TTD langsung atau klik <strong>Perbesar</strong> • <strong>A4 Landscape (2 lembar)</strong></span>
+    </div>
+    <div class="helper-right">
+      <div class="live-datetime" id="live-datetime" aria-live="polite" title="Waktu saat ini">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="live-date-text">—</span>
+        <span class="dt-sep">•</span>
+        <span class="dt-clock" id="live-time-text">--:--:--</span>
+      </div>
+      <div class="zoom-controls">
+        <button type="button" id="zoom-out">−</button>
+        <span id="zoom-label">100%</span>
+        <button type="button" id="zoom-in">+</button>
+        <button type="button" id="zoom-fit">Fit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PRINTABLE 2-PAGE A4 LANDSCAPE FORM ================= -->
+  <main class="stage">
+    <form class="paper-scale-wrap" id="ce-form" autocomplete="off" novalidate>
+
+      <!-- =================================================================
+           HALAMAN 1 — FORMULIR PERMOHONAN CICIL EMAS (NASABAH)
+           ================================================================= -->
+      <div class="sheet-label no-print" id="hal-1">Halaman 1 dari 2 — Formulir Permohonan Cicil Emas (Nasabah)</div>
+      <section class="sheet" aria-label="Halaman 1 Formulir Permohonan Cicil Emas">
+
+        <!-- TOP HEADER -->
+        <div class="p1-header">
+          <div class="p1-header-left">
+            <div class="p1-banner">Formulir Permohonan Cicil Emas</div>
+            <div class="p1-meta-line">
+              <span class="p1-bismillah">Bismillahirrahmanirrahim</span>
+              <span style="display:inline-flex; align-items:flex-end; gap:1.2mm; width:62mm;">
+                <label class="flbl" for="p1_cabang">Cabang</label>
+                <span>:</span>
+                <input class="line-in" type="text" id="p1_cabang" name="p1_cabang" />
+              </span>
+            </div>
+            <div class="p1-print-note">Harap ditulis dengan huruf cetak</div>
+          </div>
+
+          <div class="p1-header-right">
+            <div class="bsi-logo" aria-label="BSI Bank Syariah Indonesia">
+              <span class="bsi-word">BSI
+                <svg class="bsi-star" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M18 1.5L22.3 12.1L33.8 11.4L25.2 19.3L28.6 30.8L18 24.4L7.4 30.8L10.8 19.3L2.2 11.4L13.7 12.1L18 1.5Z" fill="#f5a623" />
+                </svg>
+              </span>
+              <span class="bsi-sub"><span>BANK SYARIAH</span><span>INDONESIA</span></span>
+            </div>
+            <div class="p1-date-wrap">
+              <label class="flbl" for="p1_tanggal">Tanggal</label>
+              <span>:</span>
+              <input class="line-in" type="text" id="p1_tanggal" name="p1_tanggal" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 COLUMNS BODY -->
+        <div class="p1-cols">
+
+          <!-- ========== PAGE 1 LEFT COLUMN ========== -->
+          <div class="col-stack">
+
+            <!-- INFORMASI UMUM -->
+            <div>
+              <div class="sec-bar">INFORMASI UMUM</div>
+              <div class="b-box">
+                <div style="font-size:5.75pt; font-weight:600; margin-bottom:0.45mm;">Anda memperoleh informasi Cicil Emas PT Bank Syariah Indonesia Tbk (Bank) dari :</div>
+                <div class="info-grid">
+                  <label class="cb"><input type="checkbox" name="info_teman" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Teman/Saudara/Kerabat</label>
+                  <label class="cb"><input type="checkbox" name="info_koran" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Koran</label>
+                  <label class="cb"><input type="checkbox" name="info_seminar" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Seminar</label>
+                  <label class="cb"><input type="checkbox" name="info_lainnya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Lainnya, sebutkan</label>
+
+                  <label class="cb"><input type="checkbox" name="info_spanduk" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Spanduk</label>
+                  <label class="cb"><input type="checkbox" name="info_brosur" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Brosur</label>
+                  <label class="cb"><input type="checkbox" name="info_iklan" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Iklan TV/Radio</label>
+                  <input class="line-in line-in-sm" type="text" name="info_lainnya_text" aria-label="Lainnya sebutkan" />
+                </div>
+              </div>
+            </div>
+
+            <!-- PERMOHONAN NASABAH -->
+            <div>
+              <div class="sec-bar">Permohonan Nasabah</div>
+              <div class="b-box">
+                <div class="pm-grid">
+                  <div class="pm-lbl">Jenis Emas</div>
+                  <div class="pm-opts">
+                    <label class="cb"><input type="checkbox" name="je_lm" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Logam Mulia</label>
+                    <label class="cb"><input type="checkbox" name="je_dinar" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Koin Dinar</label>
+                    <label class="cb"><input type="checkbox" name="je_perhiasan" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Perhiasan</label>
+                    <label class="cb"><input type="checkbox" name="je_retro" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Lini Retro</label>
+                    <label class="cb"><input type="checkbox" name="je_lainnya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Lainnya</label>
+                  </div>
+
+                  <div class="pm-lbl">Jumlah Item &amp; Berat</div>
+                  <div style="display:flex; flex-direction:column; gap:0.65mm;">
+                    <div class="pm-opts">
+                      <label class="cb cb-round"><input type="checkbox" name="gr_10" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>10 gram</label>
+                      <label class="cb cb-round"><input type="checkbox" name="gr_25" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>25 gram</label>
+                      <label class="cb cb-round"><input type="checkbox" name="gr_50" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>50 gram</label>
+                      <label class="cb cb-round"><input type="checkbox" name="gr_100" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>100 gram</label>
+                      <label class="cb cb-round"><input type="checkbox" name="gr_250" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>250 gram</label>
+                      <span style="display:inline-flex; align-items:center; gap:0.7mm;">
+                        <label class="cb cb-round"><input type="checkbox" name="gr_other" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+                        <input class="line-in line-in-sm line-in-inline" style="width:9mm;" type="text" name="gr_other_val" aria-label="Berat lainnya" />
+                        <span>gram</span>
+                      </span>
+                    </div>
+                    <div style="display:flex; align-items:flex-end; gap:1.4mm; font-size:5.8pt;">
+                      <span>Total Item (</span>
+                      <input class="line-in line-in-sm line-in-inline" style="width:9mm; text-align:center;" type="text" name="total_item" />
+                      <span>)</span>
+                      <span style="margin-left:3mm;">Total Berat</span>
+                      <input class="line-in line-in-sm line-in-inline" style="width:16mm; text-align:center;" type="text" name="total_berat" />
+                      <span>gram</span>
+                    </div>
+                  </div>
+
+                  <div class="pm-lbl">Jangka Waktu</div>
+                  <div class="pm-opts">
+                    <label class="cb"><input type="checkbox" name="jw_1" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>1 Tahun</label>
+                    <label class="cb"><input type="checkbox" name="jw_2" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>2 Tahun</label>
+                    <label class="cb"><input type="checkbox" name="jw_3" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>3 Tahun</label>
+                    <label class="cb"><input type="checkbox" name="jw_4" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>4 Tahun</label>
+                    <label class="cb"><input type="checkbox" name="jw_5" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>5 Tahun</label>
+                    <span style="display:inline-flex; align-items:center; gap:0.7mm;">
+                      <label class="cb"><input type="checkbox" name="jw_other" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label>
+                      <input class="line-in line-in-sm line-in-inline" style="width:8mm;" type="text" name="jw_other_val" aria-label="Jangka waktu lainnya" />
+                      <span>Tahun</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DATA PRIBADI & DATA PASANGAN -->
+            <div>
+              <div class="sec-bar-sub">Data Pribadi</div>
+              <div class="b-box dp-grid">
+                <div class="frow">
+                  <span class="flbl" style="width:23.5mm;">No. KTP/SIM</span><span>:</span>
+                  <input class="line-in" type="text" name="dp_ktp" style="flex:1.5;" />
+                  <span class="flbl" style="margin-left:2.5mm;">Berlaku s/d</span><span>:</span>
+                  <input class="line-in" type="text" name="dp_berlaku" style="flex:0.8;" />
+                </div>
+                <div class="frow">
+                  <span class="flbl" style="width:23.5mm;">Nama Lengkap</span><span>:</span>
+                  <input class="line-in" type="text" name="dp_nama" />
+                </div>
+                <div style="display:grid; grid-template-columns:23.5mm 1fr; column-gap:1mm; align-items:start;">
+                  <div style="font-size:5.9pt; padding-top:0.5mm;">
+                    Alamat<span class="dp-note">(sesuai identitas)</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:0.45mm;">
+                    <div class="frow">
+                      <span class="flbl" style="width:7.5mm;">Jalan</span>
+                      <input class="line-in" type="text" name="dp_jalan" style="flex:1;" />
+                      <span class="flbl" style="margin-left:1.5mm;">No.</span>
+                      <input class="line-in" type="text" name="dp_no" style="width:9mm; flex:none;" />
+                      <span class="flbl" style="margin-left:1.2mm;">RT.</span>
+                      <input class="line-in" type="text" name="dp_rt" style="width:7.5mm; flex:none;" />
+                      <span class="flbl" style="margin-left:1.2mm;">RW.</span>
+                      <input class="line-in" type="text" name="dp_rw" style="width:7.5mm; flex:none;" />
+                    </div>
+                    <div class="frow">
+                      <span class="flbl" style="width:7.5mm;">Kel.</span>
+                      <input class="line-in" type="text" name="dp_kel" style="flex:1.25;" />
+                      <span class="flbl" style="margin-left:2mm;">Kec.</span>
+                      <input class="line-in" type="text" name="dp_kec" style="flex:1;" />
+                    </div>
+                    <div class="frow">
+                      <span class="flbl" style="width:7.5mm;">Prov.</span>
+                      <input class="line-in" type="text" name="dp_prov" style="flex:1.25;" />
+                      <span class="flbl" style="margin-left:2mm;">Kode Pos</span>
+                      <input class="line-in" type="text" name="dp_kodepos" style="flex:0.8;" />
+                    </div>
+                  </div>
+                </div>
+                <div class="frow">
+                  <span class="flbl" style="width:23.5mm;">No. Telepon</span><span>:</span>
+                  <input class="line-in" type="text" name="dp_telp" style="flex:1;" />
+                  <span class="flbl" style="margin-left:2.5mm;">HP.</span><span>:</span>
+                  <input class="line-in" type="text" name="dp_hp" style="flex:1;" />
+                </div>
+                <div class="frow">
+                  <span class="flbl" style="width:23.5mm;">Nama Ibu Kandung</span><span>:</span>
+                  <input class="line-in" type="text" name="dp_ibu" />
+                </div>
+                <div class="frow">
+                  <span class="flbl" style="margin-right:0.5mm;">No. NPWP <span style="font-size:4.9pt; font-weight:400;">(wajib bila total pembiayaan ≥ 50 juta)</span></span><span>:</span>
+                  <input class="line-in" type="text" name="dp_npwp" />
+                </div>
+              </div>
+
+              <div class="sec-bar-sub" style="margin-top:1.1mm;">DATA PASANGAN*)</div>
+              <div class="b-box dp-grid">
+                <div class="frow">
+                  <span class="flbl" style="width:23.5mm;">No. KTP/SIM</span><span>:</span>
+                  <input class="line-in" type="text" name="pas_ktp" style="flex:1.5;" />
+                  <span class="flbl" style="margin-left:2.5mm;">Berlaku s/d</span><span>:</span>
+                  <input class="line-in" type="text" name="pas_berlaku" style="flex:0.8;" />
+                </div>
+                <div class="frow">
+                  <span class="flbl" style="width:23.5mm;">Nama Lengkap</span><span>:</span>
+                  <input class="line-in" type="text" name="pas_nama" />
+                </div>
+                <div style="display:grid; grid-template-columns:23.5mm 1fr; column-gap:1mm; align-items:start;">
+                  <div style="font-size:5.9pt; padding-top:0.5mm;">
+                    Alamat<span class="dp-note">(sesuai identitas)</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:0.45mm;">
+                    <div class="frow">
+                      <span class="flbl" style="width:7.5mm;">Jalan</span>
+                      <input class="line-in" type="text" name="pas_jalan" style="flex:1;" />
+                      <span class="flbl" style="margin-left:1.5mm;">No.</span>
+                      <input class="line-in" type="text" name="pas_no" style="width:9mm; flex:none;" />
+                      <span class="flbl" style="margin-left:1.2mm;">RT.</span>
+                      <input class="line-in" type="text" name="pas_rt" style="width:7.5mm; flex:none;" />
+                      <span class="flbl" style="margin-left:1.2mm;">RW.</span>
+                      <input class="line-in" type="text" name="pas_rw" style="width:7.5mm; flex:none;" />
+                    </div>
+                    <div class="frow">
+                      <span class="flbl" style="width:7.5mm;">Kel.</span>
+                      <input class="line-in" type="text" name="pas_kel" style="flex:1.25;" />
+                      <span class="flbl" style="margin-left:2mm;">Kec.</span>
+                      <input class="line-in" type="text" name="pas_kec" style="flex:1;" />
+                    </div>
+                    <div class="frow">
+                      <span class="flbl" style="width:7.5mm;">Prov.</span>
+                      <input class="line-in" type="text" name="pas_prov" style="flex:1.25;" />
+                      <span class="flbl" style="margin-left:2mm;">Kode Pos</span>
+                      <input class="line-in" type="text" name="pas_kodepos" style="flex:0.8;" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DATA PEKERJAAN / USAHA -->
+            <div>
+              <div class="sec-bar">Data Pekerjaan / Usaha</div>
+              <div class="b-box">
+                <div class="job-cols">
+                  <!-- PEMOHON -->
+                  <div class="job-col">
+                    <div class="job-col-title">Data Pemohon</div>
+                    <div class="job-checks">
+                      <label class="cb"><input type="checkbox" name="jp_negeri" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Peg. Negeri</label>
+                      <label class="cb"><input type="checkbox" name="jp_swasta" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Peg. Swasta</label>
+                      <label class="cb"><input type="checkbox" name="jp_prof" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Profesional</label>
+                      <label class="cb"><input type="checkbox" name="jp_wira" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Wiraswasta</label>
+                      <label class="cb"><input type="checkbox" name="jp_irt" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ibu Rumah Tangga **</label>
+                    </div>
+                    <div class="job-pair">
+                      <div class="frow"><span class="flbl">Perusahaan</span><input class="line-in line-in-sm" type="text" name="jp_perusahaan" /></div>
+                      <div class="frow"><span class="flbl">Bidang Usaha</span><input class="line-in line-in-sm" type="text" name="jp_bidang" /></div>
+                    </div>
+                    <div class="job-pair">
+                      <div class="frow"><span class="flbl">Jabatan</span><input class="line-in line-in-sm" type="text" name="jp_jabatan" /></div>
+                      <div class="frow"><span class="flbl">Lama Bekerja</span><input class="line-in line-in-sm" type="text" name="jp_lama" /></div>
+                    </div>
+                    <div class="frow"><span class="flbl">Alamat Kantor</span><input class="line-in line-in-sm" type="text" name="jp_alamat" /></div>
+                    <div class="frow"><span class="flbl">Telepon</span><input class="line-in line-in-sm" type="text" name="jp_telp" /></div>
+                    <div class="frow"><span class="flbl">Gaji Bersih Per Bulan</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="jp_gaji" /></div>
+                  </div>
+
+                  <!-- PASANGAN -->
+                  <div class="job-col" style="border-left:0.5px dashed #9fb1ad; padding-left:2mm;">
+                    <div class="job-col-title">Data Pasangan*)</div>
+                    <div class="job-checks">
+                      <label class="cb"><input type="checkbox" name="jpas_negeri" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Peg. Negeri</label>
+                      <label class="cb"><input type="checkbox" name="jpas_swasta" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Peg. Swasta</label>
+                      <label class="cb"><input type="checkbox" name="jpas_prof" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Profesional</label>
+                      <label class="cb"><input type="checkbox" name="jpas_wira" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Wiraswasta</label>
+                      <span style="height:2.85mm; display:inline-block; width:100%;"></span>
+                    </div>
+                    <div class="job-pair">
+                      <div class="frow"><span class="flbl">Perusahaan</span><input class="line-in line-in-sm" type="text" name="jpas_perusahaan" /></div>
+                      <div class="frow"><span class="flbl">Bidang Usaha</span><input class="line-in line-in-sm" type="text" name="jpas_bidang" /></div>
+                    </div>
+                    <div class="job-pair">
+                      <div class="frow"><span class="flbl">Jabatan</span><input class="line-in line-in-sm" type="text" name="jpas_jabatan" /></div>
+                      <div class="frow"><span class="flbl">Lama Bekerja</span><input class="line-in line-in-sm" type="text" name="jpas_lama" /></div>
+                    </div>
+                    <div class="frow"><span class="flbl">Alamat Kantor</span><input class="line-in line-in-sm" type="text" name="jpas_alamat" /></div>
+                    <div class="frow"><span class="flbl">Telepon</span><input class="line-in line-in-sm" type="text" name="jpas_telp" /></div>
+                    <div class="frow"><span class="flbl">Gaji Bersih Per Bulan</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="jpas_gaji" /></div>
+                    <div class="frow"><span class="flbl" style="font-weight:700;">Total Penghasilan Joint Income</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="jpas_joint" /></div>
+                  </div>
+                </div>
+                <div class="job-footnote">
+                  <span>**) Wajib mengisi data pasangan</span>
+                  <span>*) Diisi bila joint income</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- KONFIRMASI ASURANSI JIWA -->
+            <div class="asuransi-box">
+              <div class="asuransi-title">Konfirmasi keikutsertaan asuransi jiwa (opsional)</div>
+              <div class="asuransi-row">
+                <span>Apakah Bapak/Ibu bersedia untuk diikutsertakan dalam asuransi jiwa dan dikenakan biaya premi tambahan?</span>
+                <span style="display:inline-flex; gap:2.2mm; flex-shrink:0;">
+                  <label class="cb"><input type="checkbox" name="asur_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya</label>
+                  <label class="cb"><input type="checkbox" name="asur_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label>
+                </span>
+              </div>
+              <div class="asuransi-sub">(Nasabah tunduk pada syarat dan ketentuan pihak asuransi)</div>
+            </div>
+
+            <div class="p1-left-bottom">
+              <div class="single-acct-note">FORMULIR INI HANYA UNTUK PEMBELIAN 1 (SATU) REKENING</div>
+              <div class="form-code-p1">CTKBS1061-/SAPTAVISITAMA/22</div>
+            </div>
+          </div>
+
+          <!-- ========== PAGE 1 RIGHT COLUMN ========== -->
+          <div class="col-stack">
+
+            <!-- KYC & AML -->
+            <div>
+              <div class="sec-bar">Know Your Customer (KYC) &amp; Anti Money Laundering (AML)</div>
+              <div class="b-box">
+                <p class="kyc-intro">
+                  Beberapa pertanyaan di bawah ini sehubungan dengan dukungan kita bersama untuk menjalankan komitmen Anti Pencucian Uang (Anti Money Laundering) sejalan dengan ketaatan kita terhadap: (1) UU No. 8 Tahun 2010 tentang Pencegahan dan Pemberantasan Tindak Pidana Pencucian Uang, (2) UU No. 9 Tahun 2013 tentang Pencegahan dan Pemberantasan Tindak Pidana Pendanaan Terorisme, Peraturan Otoritas Jasa Keuangan No. 12/POJK.01/2017 jo No. 23/POJK.01/2019 tentang Penerapan Program Anti Pencucian Uang dan Pencegahan Pendanaan Terorisme di Sektor Jasa Keuangan serta Surat Edaran Otoritas Jasa Keuangan No. 32/SEOJK.03/2017 tentang Penerapan Program Anti Pencucian Uang dan Pencegahan Pendanaan Terorisme di Sektor Perbankan.
+                </p>
+
+                <table class="kyc-table">
+                  <tr>
+                    <td class="k-no">1.</td>
+                    <td class="k-q" colspan="3">Apakah Bpk/Ibu/Sdr pernah/saat ini memiliki pinjaman atau perusahaan Bpk/Ibu/Sdr (termasuk Group) pernah memperoleh fasilitas pembiayaan:</td>
+                  </tr>
+                  <tr>
+                    <td class="k-no"></td>
+                    <td class="k-q">a. Dari PT Bank Syariah Indonesia Tbk :</td>
+                    <td class="k-ya"><div class="kyc-ya-wrap"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_1a_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya, sebutkan</label><input class="line-in line-in-sm" type="text" name="kyc_1a_ket" /></div></td>
+                    <td class="k-tdk"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_1a_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label></td>
+                  </tr>
+                  <tr>
+                    <td class="k-no"></td>
+                    <td class="k-q">b. Dari Bank / Kreditur Lain :</td>
+                    <td class="k-ya"><div class="kyc-ya-wrap"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_1b_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya, sebutkan</label><input class="line-in line-in-sm" type="text" name="kyc_1b_ket" /></div></td>
+                    <td class="k-tdk"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_1b_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label></td>
+                  </tr>
+
+                  <tr>
+                    <td class="k-no">2.</td>
+                    <td class="k-q" colspan="3">Apakah Bpk/Ibu/Sdr saat ini :</td>
+                  </tr>
+                  <tr>
+                    <td class="k-no"></td>
+                    <td class="k-q">a. Partisipan /pendukung aktif partai politik tertentu /Politically Exposed Person (PEP)?</td>
+                    <td class="k-ya"><div class="kyc-ya-wrap"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_2a_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya, sebutkan</label><input class="line-in line-in-sm" type="text" name="kyc_2a_ket" /></div></td>
+                    <td class="k-tdk"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_2a_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label></td>
+                  </tr>
+                  <tr>
+                    <td class="k-no"></td>
+                    <td class="k-q">b. Memiliki hubungan kekerabatan/bisnis dengan PEP/ Pejabat Negara (Pusat/Daerah)?</td>
+                    <td class="k-ya"><div class="kyc-ya-wrap"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_2b_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya, sebutkan</label><input class="line-in line-in-sm" type="text" name="kyc_2b_ket" /></div></td>
+                    <td class="k-tdk"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_2b_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label></td>
+                  </tr>
+                  <tr>
+                    <td class="k-no"></td>
+                    <td class="k-q">c. Memiliki hubungan kekerabatan/bisnis dengan WNA</td>
+                    <td class="k-ya"><div class="kyc-ya-wrap"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_2c_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya, sebutkan</label><input class="line-in line-in-sm" type="text" name="kyc_2c_ket" /></div></td>
+                    <td class="k-tdk"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_2c_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label></td>
+                  </tr>
+                  <tr>
+                    <td class="k-no"></td>
+                    <td class="k-q">d. Memiliki hubungan dengan pejabat eksekutif BSI</td>
+                    <td class="k-ya"><div class="kyc-ya-wrap"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_2d_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya, sebutkan</label><input class="line-in line-in-sm" type="text" name="kyc_2d_ket" /></div></td>
+                    <td class="k-tdk"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_2d_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label></td>
+                  </tr>
+                  <tr>
+                    <td class="k-no"></td>
+                    <td class="k-q">e. Memiliki pekerjaan yang termasuk high risk job, atau memiliki usaha/kegiatan usaha/menerima pembayaran untuk usaha yang termasuk high risk business.</td>
+                    <td class="k-ya"><div class="kyc-ya-wrap"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_2e_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya, sebutkan</label><input class="line-in line-in-sm" type="text" name="kyc_2e_ket" /></div></td>
+                    <td class="k-tdk"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_2e_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label></td>
+                  </tr>
+
+                  <tr>
+                    <td class="k-no">3.</td>
+                    <td class="k-q" colspan="3">Apakah Bpk/Ibu/Sdr saat ini :</td>
+                  </tr>
+                  <tr>
+                    <td class="k-no"></td>
+                    <td class="k-q">a. Berada dalam pengawasan polisi/hukum</td>
+                    <td class="k-ya"><div class="kyc-ya-wrap"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_3a_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya, sebutkan</label><input class="line-in line-in-sm" type="text" name="kyc_3a_ket" /></div></td>
+                    <td class="k-tdk"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_3a_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label></td>
+                  </tr>
+                  <tr>
+                    <td class="k-no"></td>
+                    <td class="k-q">b. Ditetapkan sebagai Tersangka/Terdakwa</td>
+                    <td class="k-ya"><div class="kyc-ya-wrap"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_3b_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya, sebutkan</label><input class="line-in line-in-sm" type="text" name="kyc_3b_ket" /></div></td>
+                    <td class="k-tdk"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_3b_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label></td>
+                  </tr>
+                  <tr>
+                    <td class="k-no"></td>
+                    <td class="k-q">c. Memiliki hubungan kekerabatan/bisnis dengan Tersangka/Terdakwa</td>
+                    <td class="k-ya"><div class="kyc-ya-wrap"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_3c_ya" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Ya, sebutkan</label><input class="line-in line-in-sm" type="text" name="kyc_3c_ket" /></div></td>
+                    <td class="k-tdk"><label class="cb" style="font-size:5.1pt;"><input type="checkbox" name="kyc_3c_tidak" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Tidak</label></td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+
+            <!-- DISCLOSURE -->
+            <div style="flex:1; display:flex; flex-direction:column;">
+              <div class="sec-bar">Disclosure</div>
+              <div class="b-box disc-wrap" style="flex:1;">
+                <div class="disc-intro">Dengan menandatangani aplikasi ini saya menyatakan :</div>
+                <ul class="disc-list">
+                  <li><span class="disc-num">1.</span><span>Data yang ada pada formulir ini adalah benar.</span></li>
+                  <li><span class="disc-num">2.</span><span>Bank berhak melakukan pemeriksaan terhadap kebenaran data yang saya berikan.</span></li>
+                  <li><span class="disc-num">3.</span><span>Saya setuju dan memberikan kuasa kepada Bank yang tidak dapat dibatalkan secara sepihak oleh saya untuk mendebet rekening saya dalam rangka membayar biaya-biaya yang timbul atas permohonan Cicil Emas ini yang antara lain adalah biaya administrasi, biaya asuransi kerugian, biaya materai dan ongkos kirim.</span></li>
+                  <li><span class="disc-num">4.</span><span>Saya bersedia membayar denda keterlambatan apabila pembayaran melampaui tanggal jatuh tempo.</span></li>
+                  <li><span class="disc-num">5.</span><span>Saya tidak akan memberikan sesuatu dalam bentuk apapun baik berupa uang maupun barang kepada pejabat atau karyawan Bank terkait dengan permohonan Cicil Emas ini.</span></li>
+                  <li>
+                    <span class="disc-num">6.</span>
+                    <div>
+                      Bank memberikan penjelasan yang cukup mengenai karakteristik produk Cicil Emas yang akan saya manfaatkan dan telah membaca, mengerti dan memahami segala konsekuensi penggunaan produk pembiayaan yang dimaksud termasuk manfaat, risiko dan biaya-biaya yang melekat pada produk Cicil Emas sbb :
+                      <div class="disc-sub">
+                        <div class="disc-sub-row"><span class="disc-sub-lbl">a.</span><span>Tujuan : Pembiayaan untuk melayani pembelian emas dalam bentuk logam mulia (batangan), dinar dan perhiasan emas.</span></div>
+                        <div class="disc-sub-row"><span class="disc-sub-lbl">b.</span><span>Limit :<br/>
+                          1) Maksimum 100 % dari harga beli emas (lantakan) (batangan) (sesuai segmen Nasabah).<br/>
+                          2) Maksimum 100 % dari harga beli dinar (sesuai segmen Nasabah).<br/>
+                          3) Maksimum 60 % dari harga beli perhiasan emas.</span></div>
+                        <div class="disc-sub-row"><span class="disc-sub-lbl">c.</span><span>Jumlah Pembiayaan : Maksimal Rp 150.000.000,-</span></div>
+                        <div class="disc-sub-row"><span class="disc-sub-lbl">d.</span><span>Uang Muka :<br/>
+                          1) Minimum 5 % untuk emas lantakan/dinar (sesuai segmen Nasabah)<br/>
+                          2) Minimum 40 % untuk perhiasan emas<br/>
+                          3) Uang muka dibayar secara tunai oleh nasabah yang berasal dari dana sendiri (selffinancing) dan bukan berasal dari pembiayaan bank.</span></div>
+                        <div class="disc-sub-row"><span class="disc-sub-lbl">e.</span><span>Cara pembayaran : Secara angsuran dalam jumlah yang sama setiap bulan.</span></div>
+                        <div class="disc-sub-row"><span class="disc-sub-lbl">f.</span><span>Status kolektibilitas (Kol) pada Sistem Informasi Keuangan Debitur. Apabila pada saat pencairan bank menemukan Kol &gt; 1 (tidak lancar), maka saya bersedia melalui Cicil Emas atau Bank berhak menunda kondisi penyaluran Cicil Emas dengan eksekusi (penjualan emas).</span></div>
+                        <div class="disc-sub-row"><span class="disc-sub-lbl">g.</span><span>Pelunasan : Sebelum jatuh tempo nasabah dapat melakukan pelunasan dengan ketentuan sbb :<br/>
+                          1) Setiap saat sesuai dengan jam layanan Bank.<br/>
+                          2) Nasabah wajib membayar seluruh kewajiban murabahah.<br/>
+                          3) Dana pelunasan bukan berasal dari penjualan agunan emas.</span></div>
+                        <div class="disc-sub-row"><span class="disc-sub-lbl">h.</span><span>Apabila nasabah mengalami wanprestasi atau meninggal dunia, maka agunan dieksekusi oleh Bank 3 bulan setelah nasabah dinyatakan wanprestasi.</span></div>
+                        <div class="disc-sub-row"><span class="disc-sub-lbl">i.</span><span>Penjualan Agunan : Hasil penjualan agunan dipergunakan untuk melunasi tagihan Cicil Emas nasabah dengan memperhitungkan sisa total hutang sbb : a. Apabila hasil eksekusi &gt; sisa total hutang, maka lebihan penjualan dikembalikan kepada nasabah. b. Apabila hasil eksekusi &lt; sisa total hutang, maka sisa total hutang masih kurang menjadi kewajiban nasabah.</span></div>
+                      </div>
+                    </div>
+                  </li>
+                  <li><span class="disc-num">7.</span><span>Saya menyetujui dan tunduk pada syarat dan ketentuan produk Cicil Emas yang berlaku di PT Bank Syariah Indonesia Tbk.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- AKAD NOTE & TANDA TANGAN -->
+            <div class="p1-sign-row">
+              <div class="akad-note">
+                Dalam hal Cicil Emas ini disetujui oleh Bank maka formulir permohonan ini merupakan bagian dan menjadi satu kesatuan yang tidak terpisahkan dengan akad murabahah dan akad gadai (Rahn) serta Bukti Kepemilikan Emas.
+              </div>
+              <div>
+                <div class="sig-slot" data-sig-id="sig_suami_istri" data-sig-title="Tanda Tangan Suami/Istri (jika joint income)">
+                  <canvas aria-label="Tanda Tangan Suami/Istri"></canvas>
+                  <span class="sig-hint no-print">Tanda tangan</span>
+                  <div class="sig-controls no-print">
+                    <button type="button" class="sig-mini" data-action="expand">+</button>
+                    <button type="button" class="sig-mini del" data-action="clear">&times;</button>
+                  </div>
+                </div>
+                <div class="sig-slot-label">Suami/Istri <span class="sig-slot-sub">(jika joint income)</span></div>
+              </div>
+              <div>
+                <div class="sig-slot" data-sig-id="sig_nasabah_ce" data-sig-title="Tanda Tangan Nama Nasabah">
+                  <canvas aria-label="Tanda Tangan Nama Nasabah"></canvas>
+                  <span class="sig-hint no-print">Tanda tangan</span>
+                  <div class="sig-controls no-print">
+                    <button type="button" class="sig-mini" data-action="expand">+</button>
+                    <button type="button" class="sig-mini del" data-action="clear">&times;</button>
+                  </div>
+                </div>
+                <div class="sig-slot-label">Nama Nasabah</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           HALAMAN 2 — DIISI OLEH PETUGAS BANK:
+           ================================================================= -->
+      <div class="sheet-label no-print" id="hal-2">Halaman 2 dari 2 — Diisi Oleh Petugas Bank</div>
+      <section class="sheet" aria-label="Halaman 2 Diisi Oleh Petugas Bank">
+        <div class="p2-title">DIISI OLEH PETUGAS BANK:</div>
+
+        <div class="p2-cols">
+          <!-- ========== PAGE 2 LEFT COLUMN ========== -->
+          <div class="col-stack">
+
+            <!-- RISK ACCEPTANCE CRITERIA -->
+            <div>
+              <div class="sec-bar">
+                <span>Risk Acceptance Criteria</span>
+                <span class="bar-note">Diisi oleh pengusul &amp; direview oleh pemutus</span>
+              </div>
+              <table class="chk-table">
+                <thead>
+                  <tr>
+                    <th style="width:5.5mm;">No</th>
+                    <th>Kriteria</th>
+                    <th style="width:7.2mm;">Ya</th>
+                    <th style="width:7.2mm;">Tidak</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="c-no">1.</td>
+                    <td>
+                      <strong>Usia Nasabah</strong><br/>
+                      a. <strong>Gobetap</strong><br/>
+                      <span style="padding-left:2.4mm; display:block;">
+                        1) Minimal 21 tahun/sudah menikah pada saat pengajuan<br/>
+                        2) Maksimal: a) Pegawai tetap : Usia 55 tahun/saat jatuh tempo pembiayaan<br/>
+                        <span style="padding-left:10.5mm;">b) Pensiunan : Usia 70 tahun saat pembiayaan jatuh tempo</span>
+                      </span>
+                      b. <strong>Non Gobetap</strong><br/>
+                      <span style="padding-left:2.4mm; display:block;">
+                        1) Minimal 21 tahun/sudah menikah pada saat pengajuan<br/>
+                        2) Maksimal 60 tahun pada saat pembiayaan jatuh tempo
+                      </span>
+                    </td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_1_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_1_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">2.</td>
+                    <td>Warga Negara Indonesia (WNI)</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_2_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_2_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">3.</td>
+                    <td>
+                      <strong>Debt Service Ratio (DSR)</strong><br/>
+                      <strong>a) Gobetap</strong><br/>
+                      <span style="padding-left:2.4mm;">Uang Muka ≤ 5%</span>
+                      <table class="mini-rate-tbl">
+                        <thead>
+                          <tr><th>THP</th><th>Payroll</th><th>Non Payroll</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td style="text-align:left;">s.d Rp. 3 Juta</td><td>DSR 30%</td><td>DSR 30%</td></tr>
+                          <tr><td style="text-align:left;">&gt; Rp. 3 Juta - Rp. 15 Juta</td><td>DSR 35%</td><td>DSR 40%</td></tr>
+                          <tr><td style="text-align:left;">&gt; Rp. 15 Juta</td><td>DSR 45%</td><td>DSR 45%</td></tr>
+                        </tbody>
+                      </table>
+                      <span style="padding-left:2.4mm;">Uang Muka ≥ 5%</span>
+                      <table class="mini-rate-tbl">
+                        <thead>
+                          <tr><th style="width:32%;">Payroll</th><th>Non Payroll</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Maksimum 60 %</td>
+                            <td style="text-align:left;">a. THP s.d Rp. 15 juta, DSR maks 40%<br/>b. THP &gt; Rp. 15 juta, DSR maks 50%</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <strong>b) Non Gobetap</strong><br/>
+                      <span style="padding-left:2.4mm; display:block;">
+                        Uang Muka ≥ 30% : Maksimal sebesar 30% dari penghasilan bersih Nasabah<br/>
+                        Uang Muka ≥ 5% : Maksimal sebesar 40% dari penghasilan bersih Nasabah
+                      </span>
+                    </td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_3_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_3_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">4.</td>
+                    <td>
+                      <strong>Uang Muka / Down Payment</strong><br/>
+                      a. Sumber dana uang muka berasal dari dana nasabah sendiri dan bukan berasal dari pembiayaan bank<br/>
+                      b. Dibayar sekaligus (tidak dicicil)<br/>
+                      c. Min. 5% dari harga beli jenis emas lantakan (batangan &amp; dinar) sesuai segmen Nasabah<br/>
+                      d. Min. 40 % dari harga beli perhiasan emas
+                    </td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_4_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_4_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">5.</td>
+                    <td>Kolektibilitas 1 (lancar)</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_5_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_5_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">6.</td>
+                    <td>Jangka waktu 1 (satu) s.d. 5 (lima) tahun</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_6_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_6_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">7.</td>
+                    <td>Tidak termasuk daftar hitam BI &amp; PPATK</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_7_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="rac_7_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- NOTA ANALISA PEMBIAYAAN -->
+            <div style="flex:1; display:flex; flex-direction:column;">
+              <div class="sec-bar">
+                <span>Nota Analisa Pembiayaan</span>
+                <span class="bar-note">Diisi oleh pengusul &amp; direview oleh pemutus</span>
+              </div>
+              <div class="b-box" style="flex:1;">
+                <div class="nap-top">
+                  <div style="display:flex; align-items:flex-end; gap:1mm; width:62%;">
+                    <strong style="white-space:nowrap;">No.NAP :</strong>
+                    <input class="line-in" type="text" name="nap_no" />
+                  </div>
+                  <div style="display:flex; align-items:flex-end; gap:1mm; width:36%;">
+                    <strong style="white-space:nowrap;">Tanggal:</strong>
+                    <input class="line-in" type="text" name="nap_tanggal" />
+                  </div>
+                </div>
+
+                <div class="nap-grid">
+                  <!-- NAP LEFT -->
+                  <div>
+                    <div class="nap-sec-title">Data Nasabah &amp; Fasilitas</div>
+                    <div class="nap-row"><span>Nama Nasabah</span><span>:</span><input class="line-in line-in-sm" type="text" name="nap_nama" /></div>
+                    <div class="nap-row"><span>No. CIF</span><span>:</span><input class="line-in line-in-sm" type="text" name="nap_cif" /></div>
+                    <div class="nap-row"><span>No. Rekening</span><span>:</span><input class="line-in line-in-sm" type="text" name="nap_rek" /></div>
+
+                    <div class="nap-sec-title">Aspek Pembiayaan</div>
+                    <div class="nap-row"><span>a. Jangka Waktu</span><span>:</span><div style="display:flex; gap:1mm; align-items:flex-end;"><input class="line-in line-in-sm" type="text" name="nap_jw" /><span>Tahun</span></div></div>
+                    <div class="nap-row-rp"><span>b. Harga Beli</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="nap_hargabeli" /></div>
+                    <div class="nap-row-rp"><span>c. Marjin</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="nap_marjin" /></div>
+                    <div class="nap-row-rp"><span>d. Harga Jual</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="nap_hargajual" /></div>
+                    <div class="nap-row-rp"><span>e. Uang Muka (<input class="m-in" style="width:6mm; text-align:center;" type="text" name="nap_dp_pct" aria-label="Persen DP" />%)</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="nap_dp" /></div>
+                    <div class="nap-row-rp"><span>f. Hutang Murabahah</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="nap_hutang" /></div>
+                    <div class="nap-row-rp"><span>g. Angsuran Per bulan</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="nap_angsuran" /></div>
+
+                    <div class="nap-sec-title">Biaya-Biaya</div>
+                    <div class="nap-row-rp"><span>Biaya Administrasi</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="nap_adm" /></div>
+                    <div class="nap-row-rp"><span>Biaya Materai</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="nap_materai" /></div>
+                    <div class="nap-row-rp"><span style="font-size:5.1pt;">Biaya Asuransi Jiwa (Opsional)</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="nap_asur_jiwa" /></div>
+                    <div class="nap-row-rp"><span>Biaya Pengiriman Emas</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="nap_kirim" /></div>
+                    <div class="nap-row" style="align-items:flex-start;">
+                      <span>Denda Keterlambatan</span><span>:</span>
+                      <span style="font-size:5pt; line-height:1.2;">0.00069 x besar tunggakan perhari</span>
+                    </div>
+
+                    <div class="nap-sec-title">Program &amp; Sales Code</div>
+                    <div class="nap-row"><span>Program Promosi :<br/><span class="nap-note">(bila ada)</span></span><span></span><input class="line-in line-in-sm" type="text" name="nap_promo" /></div>
+                  </div>
+
+                  <!-- NAP RIGHT -->
+                  <div>
+                    <div class="nap-sec-title">Jenis Fasilitas</div>
+                    <div class="nap-checks-2">
+                      <label class="cb" style="font-size:5.3pt;"><input type="checkbox" name="jf_umum" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Cicil Emas Umum</label>
+                      <label class="cb" style="font-size:5.3pt;"><input type="checkbox" name="jf_gop" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Cicil Emas GOP</label>
+                      <label class="cb" style="font-size:5.3pt;"><input type="checkbox" name="jf_mur11" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>MUR0011</label>
+                      <label class="cb" style="font-size:5.3pt;"><input type="checkbox" name="jf_mur1" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>MUR001</label>
+                      <label class="cb" style="font-size:5.3pt;"><input type="checkbox" name="jf_mitra" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Cicil Emas Mitra</label>
+                      <label class="cb" style="font-size:5.3pt;"><input type="checkbox" name="jf_lain" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>(Lainnya)</label>
+                      <label class="cb" style="font-size:5.3pt;"><input type="checkbox" name="jf_mur18" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>MUR0018</label>
+                      <span style="display:flex; align-items:flex-end; gap:0.8mm;">
+                        <label class="cb" style="font-size:5.3pt;"><input type="checkbox" name="jf_mur_other" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>MUR</label>
+                        <input class="line-in line-in-sm" type="text" name="jf_mur_other_val" aria-label="Kode MUR lainnya" />
+                      </span>
+                    </div>
+
+                    <div class="nap-sec-title">Aspek Keuangan</div>
+                    <div style="display:flex; align-items:center; gap:2mm; margin-bottom:0.65mm;">
+                      <span>h. Golongan :</span>
+                      <label class="cb" style="font-size:5.3pt;"><input type="checkbox" name="ak_gobetap" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Gobetap</label>
+                      <label class="cb" style="font-size:5.3pt;"><input type="checkbox" name="ak_nongobetap" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Non Gobetap</label>
+                    </div>
+                    <div class="nap-row-rp"><span>i. Pendapatan per bulan</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="ak_pendapatan" /></div>
+                    <div class="nap-row-rp"><span>j. Angsuran eksisting<br/><span class="nap-note">(Fasilitas BI Checking)</span></span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="ak_eksisting" /></div>
+                    <div class="nap-row-rp"><span>k. Total Angsuran (g+j)</span><span>:</span><span>Rp.</span><input class="line-in line-in-sm" type="text" name="ak_total" /></div>
+                    <div class="nap-row"><span>l. Debt Service Ratio (k/i)</span><span>:</span><div style="display:flex; gap:1mm; align-items:flex-end;"><input class="line-in line-in-sm" type="text" name="ak_dsr" /><span>%</span></div></div>
+
+                    <div class="nap-sec-title">Aspek Agunan</div>
+                    <div style="display:flex; align-items:center; gap:1.5mm; margin-bottom:0.65mm;">
+                      <span>Jenis :</span>
+                      <label class="cb" style="font-size:5.2pt;"><input type="checkbox" name="ag_lantakan" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Lantakan</label>
+                      <label class="cb" style="font-size:5.2pt;"><input type="checkbox" name="ag_dinar" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Dinar</label>
+                      <label class="cb" style="font-size:5.2pt;"><input type="checkbox" name="ag_perhiasan" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Perhiasan</label>
+                    </div>
+                    <div class="nap-row"><span>Produksi</span><span>:</span><input class="line-in line-in-sm" type="text" name="ag_produksi" /></div>
+                    <div class="nap-row"><span>Supplier</span><span>:</span><input class="line-in line-in-sm" type="text" name="ag_supplier" /></div>
+                    <div class="nap-row"><span>No. Seri</span><span>:</span><input class="line-in line-in-sm" type="text" name="ag_noseri" /></div>
+                    <div class="nap-row"><span>Taksiran Bank</span><span>:</span><span style="font-weight:600;">Sesuai Harga Beli</span></div>
+
+                    <div style="margin-top:2.2mm; display:flex; flex-direction:column; gap:0.6mm;">
+                      <div class="nap-row"><span>Kode Pemberi Referal</span><span>:</span><input class="line-in line-in-sm" type="text" name="nap_referal" /></div>
+                      <div class="nap-row"><span>Kode AO/Sales Code</span><span>:</span><input class="line-in line-in-sm" type="text" name="nap_ao" /></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========== PAGE 2 RIGHT COLUMN ========== -->
+          <div class="col-stack">
+
+            <!-- FORM REVIEW PEMBIAYAAN -->
+            <div>
+              <div class="sec-bar">
+                <span>Form Review Pembiayaan</span>
+                <span class="bar-note">Diisi oleh operasional</span>
+              </div>
+              <table class="chk-table">
+                <thead>
+                  <tr>
+                    <th style="width:5.5mm;">No</th>
+                    <th>Kriteria</th>
+                    <th style="width:7.2mm;">Ya</th>
+                    <th style="width:7.2mm;">Tidak</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="c-no">1</td>
+                    <td>Formulir Permohonan yang telah diisi lengkap<br/>(Informasi Umum, Permohonan Nasabah, Data Pribadi, Data Pekerjaan/Usaha, KYC-AML, Disclosure)</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_1_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_1_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">2</td>
+                    <td>Copy KTP Pemohon</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_2_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_2_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">3</td>
+                    <td>Copy NPWP (Wajib untuk total pembiayaan ≥ 50 Juta)</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_3_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_3_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">4</td>
+                    <td>Persetujuan Komite Pembiayaan (terdapat tanda tangan pemutus pada form ini)</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_4_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_4_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">5</td>
+                    <td>Sudah dilakukan penutupan asuransi penjaminan.</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_5_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_5_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">6</td>
+                    <td>Sudah dilakukan penutupan asuransi jiwa (bila ada).</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_6_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_6_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">7</td>
+                    <td>Surat Bukti Kepemilikan Emas (SBKE) yang telah dibubuhi meterai dan ditanda tangani oleh nasabah dan pihak bank.</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_7_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_7_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">8</td>
+                    <td>Pernyataan verifikasi pendapatan/penghasilan nasabah yang telah diparaf pengusul.</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_8_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_8_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">9</td>
+                    <td>Bukti pemesanan emas / Purchase Order (PO) pembelian emas kepada Toko Emas / Kantor Pusat.</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_9_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_9_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                  <tr>
+                    <td class="c-no">10</td>
+                    <td>Nilai Pembiayaan maksimal Rp. 150 Juta.</td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_10_y" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                    <td class="c-yn"><label class="cb"><input type="checkbox" name="fr_10_n" /><span class="cb-sq"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span></label></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PERNYATAAN VERIFIKASI PENGHASILAN -->
+            <div>
+              <div class="sec-bar">Pernyataan Verifikasi Penghasilan Nasabah Oleh Pengusul Pembiayaan</div>
+              <div class="b-box">
+                <div class="verif-grid">
+                  <p class="verif-text">
+                    Saya telah melakukan verifikasi penghasilan Nasabah dengan metode wawancara dan meyakini informasi yang tertera pada Data Pekerjaan/Usaha Nasabah dalam formulir ini adalah benar dan dapat dipertanggungjawabkan.
+                  </p>
+                  <div>
+                    <div class="sig-slot sig-slot-box" style="height:15mm;" data-sig-id="sig_paraf_pengusul" data-sig-title="Paraf Pengusul">
+                      <canvas aria-label="Paraf Pengusul"></canvas>
+                      <span class="sig-hint no-print">Paraf</span>
+                      <div class="sig-controls no-print">
+                        <button type="button" class="sig-mini" data-action="expand">+</button>
+                        <button type="button" class="sig-mini del" data-action="clear">&times;</button>
+                      </div>
+                    </div>
+                    <div class="sig-slot-label">Paraf Pengusul</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- MEMO PENCAIRAN -->
+            <div>
+              <div class="sec-bar">
+                <span>Memo Pencairan</span>
+                <span class="bar-note">Diisi oleh Pengusul &amp; Diproses oleh Operasional</span>
+              </div>
+              <div class="b-box">
+                <p class="memo-text">
+                  Sehubungan telah disetujuinya fasilitas pembiayaan nasabah, mohon untuk dilakukan pencairan pembiayaan Cicil Emas sesuai informasi pada Nota Analisa Pembiayaan (NAP).
+                </p>
+                <div style="font-size:5.5pt; font-weight:600; margin-bottom:0.8mm;">Terhadap fasilitas Cicil Emas pada formulir ini, mohon untuk dilakukan:</div>
+                <ul class="memo-list">
+                  <li>
+                    <span class="memo-letter">a.</span>
+                    <span>Pendebetan angsuran nasabah setiap tanggal <input class="m-in" style="width:14mm; text-align:center;" type="text" name="memo_tgl" /> setiap bulannya dari rekening nasabah.</span>
+                  </li>
+                  <li>
+                    <span class="memo-letter">b.</span>
+                    <span>Pendaftaran Asuransi Penjaminan kepada <input class="m-in" style="width:36mm;" type="text" name="memo_asur_penj" /> sesuai data nasabah &amp; pembiayaan dimaksud.</span>
+                  </li>
+                  <li>
+                    <span class="memo-letter">c.</span>
+                    <span>Pendaftaran Asuransi Jiwa (bila ada) kepada <input class="m-in" style="width:35mm;" type="text" name="memo_asur_jiwa" /> sesuai data nasabah &amp; pembiayaan dimaksud.</span>
+                  </li>
+                  <li>
+                    <span class="memo-letter">d.</span>
+                    <span>Pembayaran emas kepada supplier dengan pemindahbukuan sebesar Rp. <input class="m-in" style="width:24mm;" type="text" name="memo_sup_rp" /> dari rekening nasabah kepada rekening supplier emas No. <input class="m-in" style="width:26mm;" type="text" name="memo_sup_rek" /> a.n <input class="m-in" style="width:42mm;" type="text" name="memo_sup_an" /> dengan keterangan "Pembayaran emas a.n <input class="m-in" style="width:40mm;" type="text" name="memo_ket_an" /> Area/Branch Office <input class="m-in" style="width:36mm;" type="text" name="memo_area" />".</span>
+                  </li>
+                  <li>
+                    <span class="memo-letter">e.</span>
+                    <span>Pembayaran asuransi penjaminan kepada <input class="m-in" style="width:42mm;" type="text" name="memo_bayar_penj" /> dengan no rekening <input class="m-in" style="width:28mm;" type="text" name="memo_rek_penj" /> a.n <input class="m-in" style="width:36mm;" type="text" name="memo_an_penj" /> sebesar Rp. <input class="m-in" style="width:28mm;" type="text" name="memo_rp_penj" />.</span>
+                  </li>
+                  <li>
+                    <span class="memo-letter">f.</span>
+                    <span>Pembayaran asuransi jiwa (bila ada) kepada <input class="m-in" style="width:40mm;" type="text" name="memo_bayar_jiwa" /> dengan no rekening <input class="m-in" style="width:28mm;" type="text" name="memo_rek_jiwa" /> a.n <input class="m-in" style="width:36mm;" type="text" name="memo_an_jiwa" /> sebesar Rp. <input class="m-in" style="width:28mm;" type="text" name="memo_rp_jiwa" />.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- SIGNATURES: PERNYATAAN BAGIAN BISNIS & OPERASIONAL -->
+            <div class="p2-sign-section">
+              <div class="p2-sign-groups">
+                <div class="p2-sign-group">
+                  <div class="p2-sg-title">Pernyataan Bagian Bisnis</div>
+                  <div class="p2-sg-desc">Kami menyatakan telah memeriksa kebenaran dan kelengkapan dokumen pembiayaan atas nama nasabah pada formulir ini sesuai ketentuan pembiayaan yang berlaku.</div>
+                  <div class="p2-sg-pair">
+                    <div>
+                      <div class="p2-sig-role">Pengusul</div>
+                      <div class="sig-slot" style="height:19mm;" data-sig-id="sig_pengusul" data-sig-title="Tanda Tangan Pengusul">
+                        <canvas aria-label="Tanda Tangan Pengusul"></canvas>
+                        <span class="sig-hint no-print">Tanda tangan</span>
+                        <div class="sig-controls no-print">
+                          <button type="button" class="sig-mini" data-action="expand">+</button>
+                          <button type="button" class="sig-mini del" data-action="clear">&times;</button>
+                        </div>
+                      </div>
+                      <div class="p2-sig-name">
+                        <input class="line-in line-in-sm" style="text-align:center;" type="text" name="nama_pengusul" aria-label="Nama dan Jabatan Pengusul" />
+                        Nama &amp; Jabatan
+                      </div>
+                    </div>
+                    <div>
+                      <div class="p2-sig-role">Pemutus</div>
+                      <div class="sig-slot" style="height:19mm;" data-sig-id="sig_pemutus" data-sig-title="Tanda Tangan Pemutus">
+                        <canvas aria-label="Tanda Tangan Pemutus"></canvas>
+                        <span class="sig-hint no-print">Tanda tangan</span>
+                        <div class="sig-controls no-print">
+                          <button type="button" class="sig-mini" data-action="expand">+</button>
+                          <button type="button" class="sig-mini del" data-action="clear">&times;</button>
+                        </div>
+                      </div>
+                      <div class="p2-sig-name">
+                        <input class="line-in line-in-sm" style="text-align:center;" type="text" name="nama_pemutus" aria-label="Nama dan Jabatan Pemutus" />
+                        Nama &amp; Jabatan
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p2-sign-group">
+                  <div class="p2-sg-title">Pernyataan Bagian Operasional</div>
+                  <div class="p2-sg-desc">Kami menyatakan bahwa dokumen pembiayaan atas nama nasabah pada formulir ini telah lengkap dan sesuai dengan ketentuan pembiayaan yang berlaku.</div>
+                  <div class="p2-sg-pair">
+                    <div>
+                      <div class="p2-sig-role">Inputer</div>
+                      <div class="sig-slot" style="height:19mm;" data-sig-id="sig_inputer" data-sig-title="Tanda Tangan Inputer">
+                        <canvas aria-label="Tanda Tangan Inputer"></canvas>
+                        <span class="sig-hint no-print">Tanda tangan</span>
+                        <div class="sig-controls no-print">
+                          <button type="button" class="sig-mini" data-action="expand">+</button>
+                          <button type="button" class="sig-mini del" data-action="clear">&times;</button>
+                        </div>
+                      </div>
+                      <div class="p2-sig-name">
+                        <input class="line-in line-in-sm" style="text-align:center;" type="text" name="nama_inputer" aria-label="Nama dan Jabatan Inputer" />
+                        Nama &amp; Jabatan
+                      </div>
+                    </div>
+                    <div>
+                      <div class="p2-sig-role">Otorisator</div>
+                      <div class="sig-slot" style="height:19mm;" data-sig-id="sig_otorisator" data-sig-title="Tanda Tangan Otorisator">
+                        <canvas aria-label="Tanda Tangan Otorisator"></canvas>
+                        <span class="sig-hint no-print">Tanda tangan</span>
+                        <div class="sig-controls no-print">
+                          <button type="button" class="sig-mini" data-action="expand">+</button>
+                          <button type="button" class="sig-mini del" data-action="clear">&times;</button>
+                        </div>
+                      </div>
+                      <div class="p2-sig-name">
+                        <input class="line-in line-in-sm" style="text-align:center;" type="text" name="nama_otorisator" aria-label="Nama dan Jabatan Otorisator" />
+                        Nama &amp; Jabatan
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="p2-sign-foot">*) Tanda tangan diatas merangkum tanggung jawab pekerjaan pada pengisian lembar ini.</div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <footer class="portal-footer no-print">
+    <span><strong>PT Bank Syariah Indonesia Tbk</strong> — Kantor Cabang Saharjo Bidakara</span>
+    <span>Formulir Permohonan Cicil Emas • Kode Dokumen <strong>CTKBS1061-/SAPTAVISITAMA/22</strong></span>
+  </footer>
+
+  <!-- SIGNATURE ENLARGE MODAL -->
+  <div class="modal-backdrop no-print" id="sig-modal" role="dialog" aria-modal="true" aria-labelledby="sig-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="sig-modal-title">Tanda Tangan</h3>
+        <button type="button" class="modal-close" id="sig-modal-close" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-canvas-wrap">
+          <canvas id="modal-sig-canvas"></canvas>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-btn" id="sig-modal-clear">Ulangi</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="modal-btn" id="sig-modal-cancel">Batal</button>
+          <button type="button" class="modal-btn save" id="sig-modal-save">Simpan Tanda Tangan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'bsi_saharjo_bidakara_cicil_emas_v1';
+      const form = document.getElementById('ce-form');
+      const saveStatus = document.getElementById('save-status');
+      const toastEl = document.getElementById('toast');
+      const scaleWrap = document.getElementById('paper-scale-wrap');
+      const zoomLabel = document.getElementById('zoom-label');
+
+      let currentZoom = 1;
+      let saveTimer = null;
+      const sigData = {};
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function applyZoom(z) {
+        currentZoom = Math.min(1.4, Math.max(0.45, Math.round(z * 100) / 100));
+        scaleWrap.style.transform = `scale(${currentZoom})`;
+        zoomLabel.textContent = `${Math.round(currentZoom * 100)}%`;
+      }
+
+      document.getElementById('zoom-in').addEventListener('click', () => applyZoom(currentZoom + 0.1));
+      document.getElementById('zoom-out').addEventListener('click', () => applyZoom(currentZoom - 0.1));
+      document.getElementById('zoom-fit').addEventListener('click', () => {
+        const available = window.innerWidth - 40;
+        const paperPx = 1123; // 297mm at 96dpi
+        applyZoom(Math.min(1, available / paperPx));
+      });
+
+      if (window.innerWidth < 1180) {
+        applyZoom(Math.min(1, (window.innerWidth - 36) / 1123));
+      }
+
+      /* ============ SIGNATURE PADS ============ */
+      function setupCanvasResolution(canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.max(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.round(rect.width * dpr));
+        const h = Math.max(1, Math.round(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          const prev = canvas.toDataURL();
+          const hasInk = canvas.dataset.hasInk === '1';
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.scale(dpr, dpr);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#0e2444';
+          ctx.lineWidth = 1.4;
+          if (hasInk && prev) {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+            img.src = prev;
+          }
+        }
+      }
+
+      function attachPad(canvas, onChange, strokeWidth = 1.4) {
+        let drawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        function getPos(e) {
+          const rect = canvas.getBoundingClientRect();
+          return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        }
+        canvas.addEventListener('pointerdown', (e) => {
+          if (e.button && e.button !== 0) return;
+          drawing = true;
+          setupCanvasResolution(canvas);
+          const ctx = canvas.getContext('2d');
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = '#0e2444';
+          ctx.lineWidth = strokeWidth;
+          const p = getPos(e);
+          lastX = p.x; lastY = p.y;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, strokeWidth / 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = '#0e2444';
+          ctx.fill();
+          canvas.dataset.hasInk = '1';
+          e.preventDefault();
+        });
+        canvas.addEventListener('pointermove', (e) => {
+          if (!drawing) return;
+          const ctx = canvas.getContext('2d');
+          const p = getPos(e);
+          ctx.beginPath();
+          ctx.moveTo(lastX, lastY);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          lastX = p.x; lastY = p.y;
+          e.preventDefault();
+        });
+        const stop = () => {
+          if (!drawing) return;
+          drawing = false;
+          if (onChange) onChange();
+        };
+        window.addEventListener('pointerup', stop);
+        canvas.addEventListener('pointercancel', stop);
+      }
+
+      function clearCanvas(canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+        canvas.dataset.hasInk = '0';
+      }
+
+      function drawDataUrl(canvas, url) {
+        setupCanvasResolution(canvas);
+        clearCanvas(canvas);
+        if (!url) return;
+        const rect = canvas.getBoundingClientRect();
+        const img = new Image();
+        img.onload = () => {
+          canvas.getContext('2d').drawImage(img, 0, 0, rect.width, rect.height);
+          canvas.dataset.hasInk = '1';
+        };
+        img.src = url;
+      }
+
+      const sigSlots = Array.from(document.querySelectorAll('.sig-slot'));
+      sigSlots.forEach((slot) => {
+        const id = slot.dataset.sigId;
+        const canvas = slot.querySelector('canvas');
+        setupCanvasResolution(canvas);
+        attachPad(canvas, () => {
+          slot.classList.add('has-ink');
+          sigData[id] = canvas.toDataURL('image/png');
+          scheduleSave();
+        }, 1.4);
+
+        slot.querySelector('[data-action="clear"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearCanvas(canvas);
+          slot.classList.remove('has-ink');
+          delete sigData[id];
+          scheduleSave();
+        });
+
+        slot.querySelector('[data-action="expand"]').addEventListener('click', (e) => {
+          e.stopPropagation();
+          openModal(slot);
+        });
+      });
+
+      const modal = document.getElementById('sig-modal');
+      const modalTitle = document.getElementById('sig-modal-title');
+      const modalCanvas = document.getElementById('modal-sig-canvas');
+      let activeSlot = null;
+
+      attachPad(modalCanvas, () => {}, 2.6);
+
+      function openModal(slot) {
+        activeSlot = slot;
+        modalTitle.textContent = slot.dataset.sigTitle || 'Tanda Tangan';
+        modal.classList.add('is-open');
+        requestAnimationFrame(() => {
+          setupCanvasResolution(modalCanvas);
+          clearCanvas(modalCanvas);
+          const id = slot.dataset.sigId;
+          if (sigData[id]) drawDataUrl(modalCanvas, sigData[id]);
+        });
+      }
+      function closeModal() { modal.classList.remove('is-open'); activeSlot = null; }
+
+      document.getElementById('sig-modal-close').addEventListener('click', closeModal);
+      document.getElementById('sig-modal-cancel').addEventListener('click', closeModal);
+      document.getElementById('sig-modal-clear').addEventListener('click', () => clearCanvas(modalCanvas));
+      document.getElementById('sig-modal-save').addEventListener('click', () => {
+        if (!activeSlot) return;
+        const id = activeSlot.dataset.sigId;
+        const c = activeSlot.querySelector('canvas');
+        if (modalCanvas.dataset.hasInk === '1') {
+          const url = modalCanvas.toDataURL('image/png');
+          sigData[id] = url;
+          drawDataUrl(c, url);
+          activeSlot.classList.add('has-ink');
+        } else {
+          delete sigData[id];
+          clearCanvas(c);
+          activeSlot.classList.remove('has-ink');
+        }
+        scheduleSave();
+        closeModal();
+      });
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      /* ============ TOOLBAR ACTIONS ============ */
+      document.getElementById('btn-fill-branch').addEventListener('click', () => {
+        document.getElementById('p1_cabang').value = 'BSI Saharjo Bidakara';
+        scheduleSave();
+        showToast('Cabang BSI Saharjo Bidakara diisi.');
+      });
+
+      document.getElementById('btn-fill-today').addEventListener('click', () => {
+        const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        const now = new Date();
+        const formatted = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+        document.getElementById('p1_tanggal').value = formatted;
+        if (form.elements['nap_tanggal']) form.elements['nap_tanggal'].value = formatted;
+        scheduleSave();
+        showToast(`Tanggal diisi: ${formatted}`);
+      });
+
+      document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        if (!confirm('Hapus seluruh isian, centang, dan tanda tangan pada Formulir Cicil Emas?')) return;
+        form.reset();
+        sigSlots.forEach((slot) => {
+          clearCanvas(slot.querySelector('canvas'));
+          slot.classList.remove('has-ink');
+          delete sigData[slot.dataset.sigId];
+        });
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        saveStatus.textContent = 'Formulir dikosongkan';
+        showToast('Seluruh isian berhasil direset.');
+      });
+
+      /* ============ AUTO-SAVE ============ */
+      function collectData() {
+        const fields = {};
+        const checks = {};
+        form.querySelectorAll('input').forEach((el) => {
+          if (!el.name) return;
+          if (el.type === 'checkbox') checks[el.name] = el.checked;
+          else fields[el.name] = el.value;
+        });
+        return { fields, checks, sigData };
+      }
+
+      function saveDraft() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+          const t = new Date();
+          saveStatus.textContent = `Tersimpan ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`;
+        } catch (_) {
+          saveStatus.textContent = 'Mode tanpa simpan';
+        }
+      }
+
+      function scheduleSave() {
+        clearTimeout(saveTimer);
+        saveStatus.textContent = 'Menyimpan...';
+        saveTimer = setTimeout(saveDraft, 320);
+      }
+
+      function restoreDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data.fields) {
+            Object.entries(data.fields).forEach(([k, v]) => {
+              const el = form.elements[k];
+              if (el && el.type !== 'checkbox') el.value = v;
+            });
+          }
+          if (data.checks) {
+            Object.entries(data.checks).forEach(([k, v]) => {
+              const el = form.elements[k];
+              if (el && el.type === 'checkbox') el.checked = !!v;
+            });
+          }
+          if (data.sigData) {
+            Object.entries(data.sigData).forEach(([id, url]) => {
+              if (!url) return;
+              sigData[id] = url;
+              const slot = document.querySelector(`.sig-slot[data-sig-id="${id}"]`);
+              if (slot) {
+                drawDataUrl(slot.querySelector('canvas'), url);
+                slot.classList.add('has-ink');
+              }
+            });
+          }
+          saveStatus.textContent = 'Draft dipulihkan';
+        } catch (_) {}
+      }
+
+      form.addEventListener('input', scheduleSave);
+      form.addEventListener('change', scheduleSave);
+      form.addEventListener('submit', (e) => e.preventDefault());
+
+      restoreDraft();
+
+      /* ============ LIVE DAY, DATE & CLOCK (WIB) ============ */
+      const liveDateEl = document.getElementById('live-date-text');
+      const liveTimeEl = document.getElementById('live-time-text');
+      const hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      function updateLiveClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        if (liveDateEl) {
+          liveDateEl.textContent = `${hariList[now.getDay()]}, ${now.getDate()} ${bulanList[now.getMonth()]} ${now.getFullYear()}`;
+        }
+        if (liveTimeEl) {
+          liveTimeEl.textContent = `${hh}:${mm}:${ss} WIB`;
+        }
+      }
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+    })();
+  </script>
+</body>
+</html>

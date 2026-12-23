@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 76" role="img" aria-label="BSI Bank Syariah Indonesia">
+  <defs>
+    <linearGradient id="bsiStarWhiteGold" x1="100" y1="2" x2="136" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE494"/>
+      <stop offset="50%" stop-color="#F8AD3C"/>
+      <stop offset="100%" stop-color="#E0860B"/>
+    </linearGradient>
+  </defs>
+  <!-- BSI Bold Wordmark -->
+  <text x="2" y="67" font-family="Plus Jakarta Sans, Arial, Helvetica, sans-serif" font-size="62" font-weight="800" letter-spacing="-3" fill="#FFFFFF">BSI</text>
+  <!-- 5-point gold star spark above letter I -->
+  <path d="M108 1 L112.4 12.2 L124.5 11.5 L115.5 19.6 L118.8 31.4 L108 24.8 L97.2 31.4 L100.5 19.6 L91.5 11.5 L103.6 12.2 Z" fill="url(#bsiStarWhiteGold)"/>
+  <!-- BANK SYARIAH INDONESIA -->
+  <text x="137" y="42" font-family="Plus Jakarta Sans, Arial, Helvetica, sans-serif" font-size="21.5" font-weight="700" letter-spacing="0.4" fill="#FFFFFF">BANK SYARIAH</text>
+  <text x="137" y="66" font-family="Plus Jakarta Sans, Arial, Helvetica, sans-serif" font-size="21.5" font-weight="700" letter-spacing="0.4" fill="#FFFFFF">INDONESIA</text>
+</svg>
