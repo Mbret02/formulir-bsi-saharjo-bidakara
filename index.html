@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Persiapan CPNS PSTI — Mahkamah Agung RI | Simulasi CAT SKD &amp; Peta Belajar</title>
+  <title>Persiapan CPNS 2027 PSTI — Mahkamah Agung RI | Simulasi CAT SKD &amp; SKB</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B4634'/%3E%3Cpath d='M32 10v38M18 48h28M14 22h36M14 22l-6 14a8 8 0 0 0 12 0l-6-14Zm36 0l-6 14a8 8 0 0 0 12 0l-6-14Z' stroke='%23E5B23A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,7 @@
           </svg>
         </div>
         <div>
-          <div class="brand-eyebrow">Persiapan CPNS • Mahkamah Agung RI</div>
+          <div class="brand-eyebrow">Persiapan CPNS 2027 • Mahkamah Agung RI</div>
           <h1 class="brand-title">Penata Kelola Sistem &amp; Teknologi Informasi (PSTI)</h1>
         </div>
       </div>
@@ -50,11 +50,12 @@
 
       <!-- Mode & Filter Bar -->
       <div class="cat-control-bar">
-        <div class="cat-filters" role="group" aria-label="Pilih Kategori Soal SKD">
-          <button type="button" class="filter-chip is-active" data-filter="ALL">Semua SKD <span class="chip-count" id="cnt-all">45</span></button>
-          <button type="button" class="filter-chip" data-filter="TWK">TWK <span class="chip-count" id="cnt-twk">15</span></button>
-          <button type="button" class="filter-chip" data-filter="TIU">TIU <span class="chip-count" id="cnt-tiu">15</span></button>
-          <button type="button" class="filter-chip" data-filter="TKP">TKP <span class="chip-count" id="cnt-tkp">15</span></button>
+        <div class="cat-filters" role="group" aria-label="Pilih Kategori Soal CPNS 2027">
+          <button type="button" class="filter-chip is-active" data-filter="ALL">Semua SKD <span class="chip-count" id="cnt-all">60</span></button>
+          <button type="button" class="filter-chip" data-filter="TWK">TWK <span class="chip-count" id="cnt-twk">20</span></button>
+          <button type="button" class="filter-chip" data-filter="TIU">TIU <span class="chip-count" id="cnt-tiu">20</span></button>
+          <button type="button" class="filter-chip" data-filter="TKP">TKP <span class="chip-count" id="cnt-tkp">20</span></button>
+          <button type="button" class="filter-chip filter-chip-skb" data-filter="SKB">SKB PSTI <span class="chip-count" id="cnt-skb">15</span></button>
         </div>
 
         <div class="cat-meta-actions">
@@ -69,26 +70,31 @@
       </div>
 
       <!-- Score Strip -->
-      <div class="score-strip">
+      <div class="score-strip score-strip-5">
         <div class="score-card">
           <span class="sc-label">TWK</span>
           <strong class="sc-val" id="score-twk">0</strong>
-          <span class="sc-sub" id="stat-twk">0/15 benar</span>
+          <span class="sc-sub" id="stat-twk">0/20 benar</span>
         </div>
         <div class="score-card">
           <span class="sc-label">TIU</span>
           <strong class="sc-val" id="score-tiu">0</strong>
-          <span class="sc-sub" id="stat-tiu">0/15 benar</span>
+          <span class="sc-sub" id="stat-tiu">0/20 benar</span>
         </div>
         <div class="score-card">
           <span class="sc-label">TKP <small>(Skor 1–5)</small></span>
           <strong class="sc-val" id="score-tkp">0</strong>
-          <span class="sc-sub" id="stat-tkp">0/15 terjawab</span>
+          <span class="sc-sub" id="stat-tkp">0/20 terjawab</span>
+        </div>
+        <div class="score-card">
+          <span class="sc-label">SKB PSTI</span>
+          <strong class="sc-val" id="score-skb">0</strong>
+          <span class="sc-sub" id="stat-skb">0/15 benar</span>
         </div>
         <div class="score-card score-card-total">
-          <span class="sc-label">Total Skor</span>
+          <span class="sc-label">Total Skor SKD</span>
           <strong class="sc-val" id="score-total">0</strong>
-          <span class="sc-sub" id="stat-progress">0/45 dijawab</span>
+          <span class="sc-sub" id="stat-progress">0/75 dijawab</span>
         </div>
       </div>
 
@@ -106,6 +112,7 @@
 
           <div class="q-body">
             <p class="q-text" id="q-text">Memuat soal...</p>
+            <div class="q-visual" id="q-visual" hidden></div>
             <div class="q-options" id="q-options" role="radiogroup" aria-label="Pilihan Jawaban">
               <!-- Options rendered dynamically -->
             </div>
@@ -234,8 +241,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>Simulasi Belajar CPNS <strong>PSTI — Mahkamah Agung RI</strong></span>
-      <span>Latihan mandiri SKD (TWK • TIU • TKP) &amp; Peta SKB</span>
+      <span>Simulasi Belajar CPNS 2027 <strong>PSTI — Mahkamah Agung RI</strong></span>
+      <span>Latihan mandiri SKD (TWK • TIU • TKP) &amp; SKB PSTI (75 Soal Lengkap)</span>
     </div>
   </footer>
 

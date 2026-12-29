@@ -306,6 +306,81 @@ window.CPNS_DATA = {
       correctIndex: 1,
       explanation: "Wawasan Nusantara mencakup kesatuan politik, ekonomi, sosial budaya, dan pertahanan keamanan. Integrasi sistem hukum dan administrasi peradilan nasional menjamin kesatuan hukum dan pelayanan keadilan di seluruh wilayah NKRI."
     },
+    {
+      id: 101,
+      category: "TWK",
+      topic: "UUD 1945 — Hak Asasi Manusia",
+      question: "Hak warga negara untuk memperoleh pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil serta perlakuan yang sama di hadapan hukum dijamin secara tegas dalam UUD 1945 Pasal...",
+      options: [
+        "Pasal 27 ayat (2)",
+        "Pasal 28D ayat (1)",
+        "Pasal 29 ayat (2)",
+        "Pasal 31 ayat (1)",
+        "Pasal 33 ayat (3)"
+      ],
+      correctIndex: 1,
+      explanation: "Pasal 28D ayat (1) UUD 1945 berbunyi: 'Setiap orang berhak atas pengakuan, jaminan, perlindungan, dan kepastian hukum yang adil serta perlakuan yang sama di hadapan hukum.'"
+    },
+    {
+      id: 102,
+      category: "TWK",
+      topic: "Bahasa Indonesia — Ide Pokok",
+      question: "Bacalah paragraf berikut:\n\"Transformasi digital peradilan melalui e-Court memangkas waktu tempuh pendaftaran perkara secara signifikan. Pencari keadilan tidak lagi harus mengantre berjam-jam di loket pengadilan untuk membayar panjar biaya perkara. Seluruh tahapan administrasi kini dapat dipantau secara transparan dari perangkat masing-masing.\"\nIde pokok paragraf tersebut adalah...",
+      options: [
+        "Antrean panjang di loket pengadilan masih sering terjadi",
+        "Pembayaran panjar biaya perkara hanya bisa dilakukan secara tunai",
+        "Transformasi digital melalui e-Court mempermudah dan mempercepat administrasi perkara",
+        "Penggunaan perangkat seluler di ruang sidang dilarang",
+        "Semua masyarakat wajib memiliki komputer pribadi"
+      ],
+      correctIndex: 2,
+      explanation: "Kalimat utama berada di awal paragraf (deduktif) yang menegaskan bahwa transformasi digital melalui e-Court memangkas waktu dan mempermudah administrasi perkara."
+    },
+    {
+      id: 103,
+      category: "TWK",
+      topic: "Sejarah — Sumpah Pemuda & BPUPKI",
+      question: "Sidang pertama BPUPKI (Dokuritsu Junbi Cosakai) yang membahas perumusan dasar negara Indonesia merdeka dilaksanakan pada tanggal...",
+      options: [
+        "28 Oktober – 30 Oktober 1928",
+        "29 Mei – 1 Juni 1945",
+        "10 Juli – 17 Juli 1945",
+        "7 Agustus – 14 Agustus 1945",
+        "17 Agustus – 18 Agustus 1945"
+      ],
+      correctIndex: 1,
+      explanation: "Sidang pertama BPUPKI berlangsung pada 29 Mei – 1 Juni 1945 dengan agenda utama merumuskan dasar negara (pidato Moh. Yamin, Soepomo, dan Soekarno pada 1 Juni 1945). Sidang kedua berlangsung pada 10–17 Juli 1945 membahas rancangan UUD."
+    },
+    {
+      id: 104,
+      category: "TWK",
+      topic: "Integritas & Netralitas ASN",
+      question: "Berdasarkan UU No. 20 Tahun 2023 tentang Aparatur Sipil Negara (ASN), salah satu asas penyelenggaraan kebijakan dan manajemen ASN yang menuntut pegawai bebas dari pengaruh dan intervensi semua golongan serta partai politik adalah asas...",
+      options: [
+        "Keterbukaan",
+        "Netralitas",
+        "Efektivitas",
+        "Proporsionalitas",
+        "Kesejahteraan"
+      ],
+      correctIndex: 1,
+      explanation: "Asas Netralitas dalam UU ASN mewajibkan setiap pegawai ASN tidak berpihak dari segala bentuk pengaruh manapun dan tidak memihak kepada kepentingan siapa pun, termasuk dalam pemilu dan pelayanan publik."
+    },
+    {
+      id: 105,
+      category: "TWK",
+      topic: "Pancasila — Implementasi Hukum",
+      question: "Asas peradilan yang sederhana, cepat, dan biaya ringan agar masyarakat kurang mampu tetap mendapatkan akses keadilan di Mahkamah Agung merupakan pengejawantahan nilai Pancasila khususnya sila ke...",
+      options: [
+        "Satu",
+        "Dua",
+        "Tiga",
+        "Empat",
+        "Lima"
+      ],
+      correctIndex: 4,
+      explanation: "Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia) menekankan pemerataan akses keadilan tanpa hambatan ekonomi maupun prosedural yang berbelit."
+    },
 
     /* ===================== 15 SOAL TIU ===================== */
     {
@@ -533,6 +608,157 @@ window.CPNS_DATA = {
       correctIndex: 1,
       explanation: "Total 5 hari = 5 × 24 = 120 tiket. Ditambah hari ke-6 (+36) menjadi 156 tiket. Rata-rata 6 hari = 156 / 6 = 26 tiket per hari."
     },
+    {
+      id: 106,
+      category: "TIU",
+      topic: "Figural — Pola Rotasi & Elemen",
+      question: "Perhatikan pola perubahan gambar dari kotak 1 ke kotak 3 di bawah ini. Manakah pola yang tepat untuk mengisi kotak ke-4 (?)",
+      svg: `<svg viewBox="0 0 520 110" width="520" height="110" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#0b4634" stroke-width="2" fill="none">
+          <rect x="8" y="10" width="90" height="90" rx="10" fill="#ffffff"/>
+          <path d="M53 26 L53 84 M53 26 L42 39 M53 26 L64 39" stroke-width="3"/>
+          <circle cx="76" cy="30" r="6" fill="#d99b16" stroke="none"/>
+
+          <text x="108" y="60" font-size="18" font-weight="700" fill="#52635d" stroke="none">→</text>
+
+          <rect x="134" y="10" width="90" height="90" rx="10" fill="#ffffff"/>
+          <path d="M208 55 L150 55 M208 55 L195 44 M208 55 L195 66" stroke-width="3"/>
+          <circle cx="204" cy="78" r="6" fill="#d99b16" stroke="none"/>
+
+          <text x="234" y="60" font-size="18" font-weight="700" fill="#52635d" stroke="none">→</text>
+
+          <rect x="260" y="10" width="90" height="90" rx="10" fill="#ffffff"/>
+          <path d="M305 84 L305 26 M305 84 L294 71 M305 84 L316 71" stroke-width="3"/>
+          <circle cx="282" cy="80" r="6" fill="#d99b16" stroke="none"/>
+
+          <text x="360" y="60" font-size="18" font-weight="700" fill="#52635d" stroke="none">→</text>
+
+          <rect x="386" y="10" width="90" height="90" rx="10" fill="#fef6df" stroke="#d99b16" stroke-dasharray="5 4"/>
+          <text x="431" y="64" text-anchor="middle" font-size="28" font-weight="800" fill="#9a6704" stroke="none">?</text>
+        </g>
+      </svg>`,
+      options: [
+        "Panah menghadap KIRI, titik emas di sudut KIRI ATAS",
+        "Panah menghadap KIRI, titik emas di sudut KANAN ATAS",
+        "Panah menghadap ATAS, titik emas di sudut KIRI BAWAH",
+        "Panah menghadap KANAN, titik emas di sudut KIRI ATAS",
+        "Panah menghadap BAWAH, titik emas di sudut KANAN BAWAH"
+      ],
+      correctIndex: 0,
+      explanation: "Setiap langkah berputar 90° searah jarum jam: (1) Panah Atas + titik Kanan Atas → (2) Panah Kanan + titik Kanan Bawah → (3) Panah Bawah + titik Kiri Bawah → (4) Panah Kiri + titik Kiri Atas."
+    },
+    {
+      id: 107,
+      category: "TIU",
+      topic: "Figural — Ketidaksamaan Gambar",
+      question: "Perhatikan kelima gambar (A sampai E) di bawah ini. Manakah gambar yang polanya BERBEDA sendiri dari keempat gambar lainnya?",
+      svg: `<svg viewBox="0 0 540 120" width="540" height="120" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0b4634">
+          <rect x="10" y="8" width="92" height="86" rx="10" fill="#fff" stroke="#0b4634" stroke-width="2"/>
+          <polygon points="56,22 82,74 30,74" fill="none" stroke="#115e46" stroke-width="2.2"/>
+          <circle cx="56" cy="56" r="5" fill="#d99b16"/>
+          <text x="56" y="112" text-anchor="middle">A</text>
+
+          <rect x="117" y="8" width="92" height="86" rx="10" fill="#fff" stroke="#0b4634" stroke-width="2"/>
+          <rect x="141" y="30" width="44" height="44" fill="none" stroke="#115e46" stroke-width="2.2"/>
+          <circle cx="163" cy="52" r="5" fill="#d99b16"/>
+          <text x="163" y="112" text-anchor="middle">B</text>
+
+          <rect x="224" y="8" width="92" height="86" rx="10" fill="#fff" stroke="#0b4634" stroke-width="2"/>
+          <polygon points="270,22 293,40 284,72 256,72 247,40" fill="none" stroke="#115e46" stroke-width="2.2"/>
+          <circle cx="270" cy="50" r="5" fill="#d99b16"/>
+          <text x="270" y="112" text-anchor="middle">C</text>
+
+          <rect x="331" y="8" width="92" height="86" rx="10" fill="#fff" stroke="#0b4634" stroke-width="2"/>
+          <circle cx="377" cy="51" r="24" fill="none" stroke="#115e46" stroke-width="2.2"/>
+          <circle cx="377" cy="51" r="5" fill="#d99b16"/>
+          <text x="377" y="112" text-anchor="middle">D</text>
+
+          <rect x="438" y="8" width="92" height="86" rx="10" fill="#fff" stroke="#0b4634" stroke-width="2"/>
+          <polygon points="484,22 508,36 508,66 484,80 460,66 460,36" fill="none" stroke="#115e46" stroke-width="2.2"/>
+          <circle cx="484" cy="51" r="5" fill="#d99b16"/>
+          <text x="484" y="112" text-anchor="middle">E</text>
+        </g>
+      </svg>`,
+      options: [
+        "Gambar A (Segitiga)",
+        "Gambar B (Persegi)",
+        "Gambar C (Segilima)",
+        "Gambar D (Lingkaran)",
+        "Gambar E (Segienam)"
+      ],
+      correctIndex: 3,
+      explanation: "Gambar A (3 sisi), B (4 sisi), C (5 sisi), dan E (6 sisi) semuanya adalah bangun datar bersudut/poligon dengan sisi lurus. Gambar D adalah lingkaran (tidak memiliki sudut/sisi lurus), sehingga berbeda sendiri."
+    },
+    {
+      id: 108,
+      category: "TIU",
+      topic: "Figural — Analogi Gambar",
+      question: "Amati pasangan perubahan gambar di sebelah kiri (1 → 2). Terapkan aturan perubahan yang sama pada gambar ke-3 untuk menentukan hasil gambar ke-4 (?)",
+      svg: `<svg viewBox="0 0 540 110" width="540" height="110" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#0b4634" stroke-width="2" fill="none">
+          <rect x="10" y="12" width="84" height="84" rx="10" fill="#fff"/>
+          <rect x="30" y="32" width="44" height="44" fill="#115e46"/>
+          <circle cx="52" cy="54" r="10" fill="#fff" stroke="none"/>
+
+          <text x="104" y="60" font-size="18" font-weight="700" fill="#52635d" stroke="none">:</text>
+
+          <rect x="122" y="12" width="84" height="84" rx="10" fill="#fff"/>
+          <rect x="142" y="32" width="44" height="44" fill="#fff" stroke="#115e46" stroke-width="2.5"/>
+          <circle cx="164" cy="54" r="10" fill="#115e46" stroke="none"/>
+
+          <text x="224" y="60" font-size="18" font-weight="800" fill="#d99b16" stroke="none">::</text>
+
+          <rect x="256" y="12" width="84" height="84" rx="10" fill="#fff"/>
+          <polygon points="298,26 326,78 270,78" fill="#115e46"/>
+          <rect x="290" y="52" width="16" height="16" fill="#fff" stroke="none"/>
+
+          <text x="352" y="60" font-size="18" font-weight="700" fill="#52635d" stroke="none">:</text>
+
+          <rect x="372" y="12" width="84" height="84" rx="10" fill="#fef6df" stroke="#d99b16" stroke-dasharray="5 4"/>
+          <text x="414" y="63" text-anchor="middle" font-size="26" font-weight="800" fill="#9a6704" stroke="none">?</text>
+        </g>
+      </svg>`,
+      options: [
+        "Segitiga luar putih bergaris tepi hijau, persegi kecil di dalam berwarna hijau solid",
+        "Segitiga luar hijau solid, persegi kecil di dalam berwarna putih",
+        "Segitiga luar putih, lingkaran kecil di dalam berwarna hijau",
+        "Persegi luar putih, segitiga kecil di dalam berwarna hijau",
+        "Segitiga luar hijau solid, persegi kecil di dalam berwarna emas"
+      ],
+      correctIndex: 0,
+      explanation: "Aturan perubahannya adalah pertukaran warna isi (inversi warna): bangun luar berubah dari hijau solid menjadi putih bergaris tepi hijau, sedangkan bangun kecil di dalamnya berubah dari putih menjadi hijau solid."
+    },
+    {
+      id: 109,
+      category: "TIU",
+      topic: "Numerik — Perbandingan Senilai",
+      question: "Sebuah printer jaringan di ruang PTSP mampu mencetak 180 lembar berkas putusan dalam waktu 6 menit. Jika kecepatan cetak konstan, berapa lembar berkas yang dapat dicetak dalam waktu 15 menit?",
+      options: [
+        "360 lembar",
+        "400 lembar",
+        "420 lembar",
+        "450 lembar",
+        "480 lembar"
+      ],
+      correctIndex: 3,
+      explanation: "Kecepatan cetak = 180 / 6 = 30 lembar per menit. Dalam 15 menit = 30 × 15 = 450 lembar."
+    },
+    {
+      id: 110,
+      category: "TIU",
+      topic: "Verbal — Silogisme Kondisional",
+      question: "Jika koneksi VPN aktif, maka petugas dapat mengakses database SIKEP.\nPetugas tidak dapat mengakses database SIKEP.\nKesimpulan yang paling sah adalah...",
+      options: [
+        "Koneksi VPN sedang aktif",
+        "Koneksi VPN tidak aktif",
+        "Database SIKEP sedang diperbarui",
+        "Petugas lupa kata sandi SIKEP",
+        "Tidak dapat ditarik kesimpulan"
+      ],
+      correctIndex: 1,
+      explanation: "Menggunakan modus tollens: P -> Q, dan ¬Q, maka kesimpulan yang sah adalah ¬P, yaitu 'Koneksi VPN tidak aktif'."
+    },
 
     /* ===================== 15 SOAL TKP (SKOR 1-5) ===================== */
     {
@@ -759,6 +985,308 @@ window.CPNS_DATA = {
       ],
       tkpScores: [3, 5, 2, 1, 1],
       explanation: "Sesuai uraian tugas PSTI dan prinsip ITIL 4 (Incident & Problem Management), mendokumentasikan akar masalah dan solusi sangat penting untuk audit, SLA, serta mencegah insiden berulang (skor 5)."
+    },
+    {
+      id: 111,
+      category: "TKP",
+      topic: "Pelayanan Publik — Antrean Digital",
+      question: "Sistem antrean elektronik di ruang tunggu sidang tiba-tiba macet saat puluhan pengunjung sedang menunggu panggilan sidang. Sikap Anda yang paling tepat adalah...",
+      options: [
+        "Mengabaikannya karena panggilan sidang masih bisa diteriakkan secara manual oleh satpam",
+        "Segera merestart layanan antrean di server lokal sambil berkoordinasi dengan petugas PTSP agar pemanggilan manual berjalan tertib hingga sistem pulih",
+        "Menunggu teknisi vendor datang keesokan harinya",
+        "Menyalahkan pengunjung yang sering menyentuh layar kiosk antrean",
+        "Mematikan layar antrean seluruhnya tanpa memberi informasi apa pun"
+      ],
+      tkpScores: [3, 5, 1, 1, 2],
+      explanation: "Pemulihan cepat disertai mitigasi operasional bersama petugas PTSP menjaga ketertiban dan kenyamanan pencari keadilan (skor 5)."
+    },
+    {
+      id: 112,
+      category: "TKP",
+      topic: "Jejaring Kerja — Rapat Koordinasi",
+      question: "Dalam rapat evaluasi SPBE tingkat wilayah, ide inovasi sistem pelaporan Anda mendapat kritik tajam dari peserta unit lain yang menganggapnya terlalu rumit. Respons Anda adalah...",
+      options: [
+        "Merasa tersinggung dan mempertahankan rancangan awal tanpa mau mendengar masukan",
+        "Mendengarkan kritik dengan terbuka, mencatat kendala pengguna di lapangan, lalu menyederhanakan alur aplikasi agar lebih mudah dipakai bersama",
+        "Membatalkan usulan tersebut dan tidak mau ikut rapat berikutnya",
+        "Menyalahkan peserta rapat karena dianggap gagap teknologi",
+        "Mengajukan keluhan pribadi ke pimpinan tentang peserta tersebut"
+      ],
+      tkpScores: [2, 5, 1, 1, 2],
+      explanation: "Sikap terbuka terhadap kritik konstruktif dan berorientasi pada kemudahan pengguna menunjukkan kedewasaan dalam jejaring kerja (skor 5)."
+    },
+    {
+      id: 113,
+      category: "TKP",
+      topic: "Profesionalisme — Pengadaan Barang/Jasa",
+      question: "Seorang rekan vendor perangkat jaringan menawarkan komisi pribadi apabila Anda merekomendasikan produk mereka dalam spesifikasi pengadaan tahun depan. Sikap Anda adalah...",
+      options: [
+        "Menerimanya secara diam-diam asalkan perangkatnya memang bagus",
+        "Menolak tegas tawaran tersebut, menjaga objektivitas penyusunan spesifikasi teknis sesuai kebutuhan instansi, dan melaporkan potensi gratifikasi sesuai ketentuan",
+        "Meminta komisi tersebut ditukar dalam bentuk barang elektronik saja",
+        "Menyetujui rekomendasi produk tanpa mengecek kualitas teknisnya",
+        "Mengalihkan tawaran tersebut kepada rekan kerja lain"
+      ],
+      tkpScores: [1, 5, 1, 1, 2],
+      explanation: "Menolak suap/gratifikasi, menjaga objektivitas pengadaan, dan melaporkan sesuai aturan integritas ASN adalah sikap paling berintegritas (skor 5)."
+    },
+    {
+      id: 114,
+      category: "TKP",
+      topic: "Sosial Budaya — Perbedaan Pendapat",
+      question: "Di ruang kerja TI, dua rekan berbeda generasi sering berselisih cara kerja: yang senior terbiasa dokumentasi manual rapi, sedangkan yang junior serba cepat lewat chat. Sebagai bagian dari tim, Anda...",
+      options: [
+        "Memihak rekan yang seusia dengan Anda saja",
+        "Menjembatani keduanya dengan mengusulkan sistem pencatatan digital sederhana yang tetap cepat diisi sekaligus rapi terdokumentasi",
+        "Membiarkan perselisihan berlanjut agar masing-masing sadar sendiri",
+        "Menghindari komunikasi dengan keduanya",
+        "Meminta pimpinan memindahkan salah satu dari mereka"
+      ],
+      tkpScores: [2, 5, 1, 2, 1],
+      explanation: "Menjembatani perbedaan gaya kerja lintas generasi dengan solusi kolaboratif menciptakan harmoni dan produktivitas tim (skor 5)."
+    },
+    {
+      id: 115,
+      category: "TKP",
+      topic: "Anti Radikalisme — Netralitas Pemilu",
+      question: "Menjelang tahun politik, seorang kenalan meminta Anda memasang banner atau menyebarkan ajakan memilih calon tertentu melalui akun media sosial resmi maupun perangkat kantor. Sikap Anda...",
+      options: [
+        "Membantu menyebarkannya di luar jam kerja memakai komputer kantor",
+        "Menolak permintaan tersebut dengan tegas dan santun karena ASN wajib menjaga netralitas serta dilarang menggunakan fasilitas negara untuk kepentingan politik praktis",
+        "Ikut menyebarkan hanya ke grup keluarga menggunakan jaringan Wi-Fi kantor",
+        "Menyetujui permintaan itu demi menjaga hubungan pertemanan",
+        "Meminjamkan akun admin website kantor kepada kenalan tersebut"
+      ],
+      tkpScores: [1, 5, 2, 1, 1],
+      explanation: "Netralitas ASN adalah prinsip mutlak. Menolak dengan tegas namun santun serta menjaga fasilitas negara dari kepentingan politik praktis bernilai 5."
+    },
+
+    /* ===================== 15 SOAL SKB PSTI MAHKAMAH AGUNG RI ===================== */
+    {
+      id: 201,
+      category: "SKB",
+      topic: "IT Governance — COBIT 2019",
+      question: "Apa perbedaan mendasar antara IT Governance (Tata Kelola TI) dan IT Management (Manajemen TI) menurut kerangka kerja COBIT 2019?",
+      options: [
+        "IT Governance hanya mengurusi kabel jaringan, sedangkan IT Management mengurusi server",
+        "IT Governance berfokus pada evaluasi, pengarahan, dan pemantauan (EDM) untuk menyelaraskan TI dengan tujuan organisasi, sedangkan IT Management berfokus pada perencanaan, pembangunan, operasional, dan pemantauan harian",
+        "IT Governance dilakukan oleh programmer, sedangkan IT Management oleh hakim",
+        "Tidak ada perbedaan; keduanya memiliki fungsi yang identik",
+        "IT Management hanya berlaku di perusahaan swasta"
+      ],
+      correctIndex: 1,
+      explanation: "Dalam COBIT 2019, Governance (domain EDM: Evaluate, Direct, Monitor) memastikan kebutuhan pemangku kepentingan dievaluasi dan TI selaras dengan tujuan organisasi, sedangkan Management (APO, BAI, DSS, MEA) menjalankan operasional harian."
+    },
+    {
+      id: 202,
+      category: "SKB",
+      topic: "ITIL 4 — Incident vs Problem",
+      question: "Dalam ITIL 4, tiga komputer panitera mengalami error yang sama pada aplikasi SIPP secara berulang setiap pagi. Aktivitas untuk mencari dan menghilangkan akar penyebab (root cause) gangguan berulang tersebut termasuk dalam...",
+      options: [
+        "Incident Management",
+        "Problem Management",
+        "Asset Management",
+        "Capacity Management",
+        "Release Management"
+      ],
+      correctIndex: 1,
+      explanation: "Incident Management bertujuan memulihkan layanan secepat mungkin saat terjadi gangguan, sedangkan Problem Management berfokus menginvestigasi dan menghilangkan akar masalah (root cause) agar insiden berulang tidak terjadi lagi."
+    },
+    {
+      id: 203,
+      category: "SKB",
+      topic: "Jaringan Komputer — Protokol",
+      question: "Protokol jaringan yang berfungsi menerjemahkan nama domain seperti 'ecourt.mahkamahagung.go.id' menjadi alamat IP adalah...",
+      options: [
+        "DHCP",
+        "FTP",
+        "DNS",
+        "SMTP",
+        "ARP"
+      ],
+      correctIndex: 2,
+      explanation: "DNS (Domain Name System) menerjemahkan nama domain yang mudah dibaca manusia menjadi alamat IP numerik. DHCP membagi IP otomatis, FTP untuk transfer file, SMTP untuk kirim email."
+    },
+    {
+      id: 204,
+      category: "SKB",
+      topic: "Jaringan — Troubleshooting SIPP",
+      question: "Seorang hakim tidak dapat mengakses aplikasi SIPP di ruangannya, sedangkan seluruh pegawai di ruangan lain dapat mengakses SIPP secara normal. Langkah pemeriksaan awal yang paling tepat dan sistematis adalah...",
+      options: [
+        "Langsung memformat ulang server database SIPP di ruang server",
+        "Mengganti seluruh switch utama di kantor pengadilan",
+        "Memeriksa konektivitas jaringan lokal pada komputer hakim (kabel/Wi-Fi, IP/DHCP, DNS) dan status login/browser pada perangkat tersebut",
+        "Menghapus seluruh akun pengguna di aplikasi SIPP",
+        "Melaporkan ke ISP bahwa internet nasional mati"
+      ],
+      correctIndex: 2,
+      explanation: "Karena pengguna lain bisa mengakses normal, masalah hampir pasti terisolasi pada sisi klien/perangkat hakim (koneksi lokal, konfigurasi IP/DNS, browser, atau akun pengguna), bukan pada server pusat."
+    },
+    {
+      id: 205,
+      category: "SKB",
+      topic: "OSI Layer",
+      question: "Pada model 7 lapisan OSI, perangkat Router dan pengalamatan logis IP Address (IPv4/IPv6) bekerja pada lapisan ke...",
+      options: [
+        "Layer 1 (Physical)",
+        "Layer 2 (Data Link)",
+        "Layer 3 (Network)",
+        "Layer 4 (Transport)",
+        "Layer 7 (Application)"
+      ],
+      correctIndex: 2,
+      explanation: "Layer 3 (Network Layer) menangani pengalamatan logis (IP) dan penentuan rute paket data (routing) oleh Router. Switch standar bekerja di Layer 2 (MAC Address)."
+    },
+    {
+      id: 206,
+      category: "SKB",
+      topic: "Database & SQL — JOIN",
+      question: "Perintah SQL untuk menampilkan hanya baris data yang memiliki kecocokan (relasi) di antara tabel `perkara` dan tabel `hakim` adalah...",
+      options: [
+        "OUTER DROP",
+        "INNER JOIN",
+        "TRUNCATE TABLE",
+        "GROUP BY",
+        "ALTER TABLE"
+      ],
+      correctIndex: 1,
+      explanation: "INNER JOIN menggabungkan baris dari dua tabel dan hanya mengembalikan data yang memiliki nilai kunci relasi yang cocok di kedua tabel."
+    },
+    {
+      id: 207,
+      category: "SKB",
+      topic: "Database — Normalisasi & ACID",
+      question: "Dalam konsep transaksi database (ACID), sifat yang menjamin bahwa seluruh rangkaian operasi dalam satu transaksi harus berhasil semuanya atau dibatalkan semuanya (all-or-nothing) adalah...",
+      options: [
+        "Atomicity",
+        "Consistency",
+        "Isolation",
+        "Durability",
+        "Normalization"
+      ],
+      correctIndex: 0,
+      explanation: "Atomicity menjamin transaksi bersifat atomik (tidak dapat dipecah): jika satu langkah gagal, seluruh transaksi di-rollback. Consistency menjaga validitas aturan data, Isolation memisahkan transaksi konkuren, Durability menjamin data tersimpan permanen setelah commit."
+    },
+    {
+      id: 208,
+      category: "SKB",
+      topic: "Cybersecurity — CIA Triad",
+      question: "Jika seorang pegawai membocorkan dokumen salinan putusan yang masih rahasia atau data pribadi pihak berperkara kepada pihak yang tidak berwenang, prinsip keamanan informasi (CIA Triad) yang dilanggar adalah...",
+      options: [
+        "Availability",
+        "Integrity",
+        "Confidentiality",
+        "Scalability",
+        "Redundancy"
+      ],
+      correctIndex: 2,
+      explanation: "Confidentiality (kerahasiaan) memastikan informasi hanya dapat diakses oleh pihak yang berwenang. Integrity menjaga keutuhan/tidak diubahnya data, sedangkan Availability memastikan sistem selalu tersedia."
+    },
+    {
+      id: 209,
+      category: "SKB",
+      topic: "Keamanan Informasi — Hashing vs Enkripsi",
+      question: "Untuk menyimpan kata sandi (password) pengguna aplikasi internal instansi secara aman di dalam database, teknik kriptografi satu arah yang paling tepat digunakan adalah...",
+      options: [
+        "Plaintext storage",
+        "Base64 encoding",
+        "Cryptographic Hashing (dengan salt, misal bcrypt/Argon2)",
+        "Kompresi ZIP",
+        "Substitusi huruf sederhana"
+      ],
+      correctIndex: 2,
+      explanation: "Password harus disimpan menggunakan fungsi hash kriptografis satu arah yang kuat ditambah salt (seperti Argon2 atau bcrypt), sehingga tidak dapat dikembalikan ke bentuk asli meski database bocor."
+    },
+    {
+      id: 210,
+      category: "SKB",
+      topic: "Regulasi — UU Pelindungan Data Pribadi",
+      question: "Undang-Undang Nomor 27 Tahun 2022 mengatur tentang...",
+      options: [
+        "Kekuasaan Kehakiman",
+        "Keterbukaan Informasi Publik",
+        "Pelindungan Data Pribadi (UU PDP)",
+        "Sistem Pemerintahan Berbasis Elektronik",
+        "Informasi dan Transaksi Elektronik"
+      ],
+      correctIndex: 2,
+      explanation: "UU No. 27 Tahun 2022 adalah Undang-Undang tentang Pelindungan Data Pribadi (UU PDP) yang wajib dipatuhi oleh pengendali dan pemroses data, termasuk instansi pemerintah."
+    },
+    {
+      id: 211,
+      category: "SKB",
+      topic: "Sistem Peradilan — e-Court MA",
+      question: "Dalam ekosistem aplikasi e-Court Mahkamah Agung RI, fitur yang digunakan untuk melakukan panggilan sidang secara elektronik kepada para pihak disebut...",
+      options: [
+        "e-Filing",
+        "e-Payment",
+        "e-Summons",
+        "e-Litigation",
+        "e-Archive"
+      ],
+      correctIndex: 2,
+      explanation: "e-Court memiliki 4 layanan utama: e-Filing (pendaftaran perkara online), e-Payment (pembayaran panjar online), e-Summons (pemanggilan pihak secara elektronik), dan e-Litigation (persidangan elektronik)."
+    },
+    {
+      id: 212,
+      category: "SKB",
+      topic: "Sistem Peradilan — SIPP & SIKEP",
+      question: "Aplikasi di lingkungan Mahkamah Agung RI yang berfungsi mengelola informasi kepegawaian aparatur peradilan dan terintegrasi dengan SIASN BKN adalah...",
+      options: [
+        "SIPP",
+        "e-Court",
+        "SIKEP",
+        "SPAN",
+        "SAKTI"
+      ],
+      correctIndex: 2,
+      explanation: "SIKEP (Sistem Informasi Kepegawaian) adalah aplikasi pengelolaan data kepegawaian di Mahkamah Agung RI, sedangkan SIPP adalah Sistem Informasi Penelusuran Perkara."
+    },
+    {
+      id: 213,
+      category: "SKB",
+      topic: "Analisis Sistem — Pengujian",
+      question: "Tahap pengujian sistem yang melibatkan pengguna akhir (misalnya panitera atau petugas PTSP) untuk memastikan aplikasi sesuai dengan kebutuhan bisnis sebelum dirilis ke produksi disebut...",
+      options: [
+        "Unit Testing",
+        "White Box Testing",
+        "User Acceptance Testing (UAT)",
+        "Load Balancing",
+        "Penetration Testing"
+      ],
+      correctIndex: 2,
+      explanation: "User Acceptance Testing (UAT) dilakukan oleh pengguna akhir untuk memverifikasi apakah sistem telah memenuhi kebutuhan operasional dan layak digunakan secara resmi."
+    },
+    {
+      id: 214,
+      category: "SKB",
+      topic: "Cloud Computing & DRP",
+      question: "Dalam layanan Cloud Computing, model di mana instansi menyewa infrastruktur komputasi (server virtual, jaringan, penyimpanan) sementara sistem operasi dan aplikasinya dikelola sendiri oleh tim TI instansi disebut...",
+      options: [
+        "SaaS (Software as a Service)",
+        "PaaS (Platform as a Service)",
+        "IaaS (Infrastructure as a Service)",
+        "FaaS (Function as a Service)",
+        "DaaS (Desktop as a Service)"
+      ],
+      correctIndex: 2,
+      explanation: "IaaS menyediakan infrastruktur dasar (VM, storage, network) sehingga tim TI tetap mengelola OS, middleware, dan aplikasi. PaaS menyediakan platform runtime, sedangkan SaaS menyediakan aplikasi siap pakai."
+    },
+    {
+      id: 215,
+      category: "SKB",
+      topic: "SPBE & Satu Data Indonesia",
+      question: "Peraturan Presiden yang menjadi landasan hukum penyelenggaraan Sistem Pemerintahan Berbasis Elektronik (SPBE) secara nasional adalah...",
+      options: [
+        "Perpres No. 95 Tahun 2018",
+        "Perpres No. 39 Tahun 2019",
+        "UU No. 48 Tahun 2009",
+        "PP No. 71 Tahun 2019",
+        "UU No. 14 Tahun 2008"
+      ],
+      correctIndex: 0,
+      explanation: "Perpres No. 95 Tahun 2018 mengatur tentang Sistem Pemerintahan Berbasis Elektronik (SPBE). Perpres No. 39 Tahun 2019 mengatur Satu Data Indonesia, sedangkan PP No. 71 Tahun 2019 mengatur Penyelenggaraan Sistem dan Transaksi Elektronik."
     }
   ]
 };

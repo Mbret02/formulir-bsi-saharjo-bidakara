@@ -239,6 +239,41 @@ html, body {
   margin-bottom: 16px;
 }
 
+.score-strip-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.filter-chip-skb {
+  border-color: #f2d58a;
+  background: var(--gold-100);
+  color: #7a4f02;
+}
+
+.filter-chip-skb.is-active {
+  background: #9a6704;
+  border-color: #9a6704;
+  color: #ffffff;
+}
+
+.q-visual {
+  margin: 0 0 16px;
+  padding: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.q-visual[hidden] { display: none; }
+
+.q-visual svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 .score-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -841,7 +876,7 @@ html, body {
 
 @media (max-width: 980px) {
   .cat-grid { grid-template-columns: 1fr; }
-  .score-strip { grid-template-columns: repeat(2, 1fr); }
+  .score-strip, .score-strip-5 { grid-template-columns: repeat(2, 1fr); }
   .priority-grid { grid-template-columns: repeat(2, 1fr); }
   .modules-grid { grid-template-columns: 1fr; }
   .materi-hero { grid-template-columns: 1fr; }

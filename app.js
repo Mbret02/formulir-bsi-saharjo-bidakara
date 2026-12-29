@@ -31,6 +31,8 @@
   const statTiuEl = document.getElementById('stat-tiu');
   const scoreTkpEl = document.getElementById('score-tkp');
   const statTkpEl = document.getElementById('stat-tkp');
+  const scoreSkbEl = document.getElementById('score-skb');
+  const statSkbEl = document.getElementById('stat-skb');
   const scoreTotalEl = document.getElementById('score-total');
   const statProgressEl = document.getElementById('stat-progress');
 
@@ -38,6 +40,7 @@
   const qTopicBadge = document.getElementById('q-topic-badge');
   const qNumberEl = document.getElementById('q-number');
   const qTextEl = document.getElementById('q-text');
+  const qVisualEl = document.getElementById('q-visual');
   const qOptionsEl = document.getElementById('q-options');
 
   const corrBox = document.getElementById('correction-box');
@@ -101,11 +104,13 @@
       TWK: { total: 0, answered: 0, correct: 0, score: 0 },
       TIU: { total: 0, answered: 0, correct: 0, score: 0 },
       TKP: { total: 0, answered: 0, best: 0, score: 0 },
+      SKB: { total: 0, answered: 0, correct: 0, score: 0 },
       wrongIds: []
     };
 
     DATA.questions.forEach((q) => {
       const s = stats[q.category];
+      if (!s) return;
       s.total += 1;
       const picked = answers[q.id];
       const res = evalQuestion(q, picked);
@@ -122,20 +127,22 @@
       }
     });
 
-    const totalAnswered = stats.TWK.answered + stats.TIU.answered + stats.TKP.answered;
-    const totalScore = stats.TWK.score + stats.TIU.score + stats.TKP.score;
-    return { stats, totalAnswered, totalScore };
+    const totalAnswered = stats.TWK.answered + stats.TIU.answered + stats.TKP.answered + stats.SKB.answered;
+    const totalSkdScore = stats.TWK.score + stats.TIU.score + stats.TKP.score;
+    return { stats, totalAnswered, totalSkdScore };
   }
 
   function updateScoreboard() {
-    const { stats, totalAnswered, totalScore } = computeStats();
+    const { stats, totalAnswered, totalSkdScore } = computeStats();
     scoreTwkEl.textContent = stats.TWK.score;
     statTwkEl.textContent = `${stats.TWK.correct}/${stats.TWK.total} benar`;
     scoreTiuEl.textContent = stats.TIU.score;
     statTiuEl.textContent = `${stats.TIU.correct}/${stats.TIU.total} benar`;
     scoreTkpEl.textContent = stats.TKP.score;
     statTkpEl.textContent = `${stats.TKP.answered}/${stats.TKP.total} terjawab`;
-    scoreTotalEl.textContent = totalScore;
+    if (scoreSkbEl) scoreSkbEl.textContent = stats.SKB.score;
+    if (statSkbEl) statSkbEl.textContent = `${stats.SKB.correct}/${stats.SKB.total} benar`;
+    scoreTotalEl.textContent = totalSkdScore;
     statProgressEl.textContent = `${totalAnswered}/${DATA.questions.length} dijawab`;
 
     if (stats.wrongIds.length > 0) {
@@ -152,12 +159,12 @@
     filterChips.forEach((c) => c.classList.toggle('is-active', c.dataset.filter === filter));
 
     if (filter === 'ALL') {
-      filteredQuestions = DATA.questions.slice();
+      filteredQuestions = DATA.questions.filter((q) => q.category !== 'SKB');
     } else if (filter === 'WRONG') {
       const { stats } = computeStats();
       filteredQuestions = DATA.questions.filter((q) => stats.wrongIds.includes(q.id));
       if (filteredQuestions.length === 0) {
-        filteredQuestions = DATA.questions.slice();
+        filteredQuestions = DATA.questions.filter((q) => q.category !== 'SKB');
         activeFilter = 'ALL';
         filterChips.forEach((c) => c.classList.toggle('is-active', c.dataset.filter === 'ALL'));
       }
@@ -175,7 +182,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'num-btn';
-      btn.textContent = q.id;
+      btn.textContent = idx + 1;
       if (idx === currentIdx) btn.classList.add('is-current');
 
       const res = evalQuestion(q, answers[q.id]);
@@ -196,10 +203,20 @@
     const q = filteredQuestions[currentIdx];
     if (!q) return;
 
-    qCatBadge.textContent = q.category;
+    qCatBadge.textContent = q.category === 'SKB' ? 'SKB PSTI' : q.category;
     qTopicBadge.textContent = q.topic;
-    qNumberEl.textContent = `Soal ${currentIdx + 1} dari ${filteredQuestions.length} (#${q.id})`;
+    qNumberEl.textContent = `Soal ${currentIdx + 1} dari ${filteredQuestions.length}`;
     qTextEl.textContent = q.question;
+
+    if (qVisualEl) {
+      if (q.svg) {
+        qVisualEl.innerHTML = q.svg;
+        qVisualEl.hidden = false;
+      } else {
+        qVisualEl.innerHTML = '';
+        qVisualEl.hidden = true;
+      }
+    }
 
     const picked = answers[q.id];
     const res = evalQuestion(q, picked);
@@ -372,12 +389,13 @@
 
   /* ================= SUMMARY MODAL ================= */
   function openSummary() {
-    const { stats, totalAnswered, totalScore } = computeStats();
+    const { stats, totalAnswered, totalSkdScore } = computeStats();
     summaryBody.innerHTML = `
       <div class="sum-row"><span>TWK (${stats.TWK.correct}/${stats.TWK.total} benar)</span><span>${stats.TWK.score} / ${stats.TWK.total * 5}</span></div>
       <div class="sum-row"><span>TIU (${stats.TIU.correct}/${stats.TIU.total} benar)</span><span>${stats.TIU.score} / ${stats.TIU.total * 5}</span></div>
       <div class="sum-row"><span>TKP (${stats.TKP.best}/${stats.TKP.total} skor 5)</span><span>${stats.TKP.score} / ${stats.TKP.total * 5}</span></div>
-      <div class="sum-row" style="background:#0b4634; color:#ffffff;"><span>Total Skor (${totalAnswered}/${DATA.questions.length} dijawab)</span><span style="color:#f0b83a;">${totalScore}</span></div>
+      <div class="sum-row"><span>SKB PSTI (${stats.SKB.correct}/${stats.SKB.total} benar)</span><span>${stats.SKB.score} / ${stats.SKB.total * 5}</span></div>
+      <div class="sum-row" style="background:#0b4634; color:#ffffff;"><span>Total Skor SKD (${totalAnswered}/${DATA.questions.length} dijawab)</span><span style="color:#f0b83a;">${totalSkdScore}</span></div>
       <p style="font-size:12.5px; color:#52635d;">
         Jumlah soal yang masih salah / belum skor maksimal: <strong>${stats.wrongIds.length} soal</strong>.
         Gunakan tombol <strong>Ulangi Soal yang Salah</strong> untuk mengoreksi dan mengulang hanya bagian yang keliru.
